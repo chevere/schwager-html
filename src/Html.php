@@ -280,7 +280,7 @@ final class Html implements Stringable
                 }
                 $headers = $this->headers($response['headers'] ?? []);
                 $replace = [
-                    $this->description('Context', $response['context'] ?? ''),
+                    $this->description('Context', $this->escape($response['context'] ?? '')),
                     $this->description('Headers', $headers),
                     '',
                 ];
@@ -312,6 +312,11 @@ final class Html implements Stringable
         }
 
         return str_replace('%response-list.html%', $responses, $this->responseHtml);
+    }
+
+    private function escape(string $text): string
+    {
+        return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
     }
 
     private function code(string $content, string $class = ''): string

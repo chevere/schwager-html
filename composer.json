@@ -20,7 +20,7 @@
         "chevere/http": "^0.9.0",
         "chevere/parameter": "^2.0.10",
         "chevere/router": "^0.10.0",
-        "chevere/schwager": "^0.3.0",
+        "chevere/schwager": "^0.3.x-dev",
         "chevere/standard": "^1.1.0",
         "symfony/yaml": "^6|^7"
     },

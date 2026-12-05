@@ -46,4 +46,37 @@ final class HtmlTest extends TestCase
             $html->__toString()
         );
     }
+
+    public function testResponseContextIsEscaped(): void
+    {
+        $routes = require __DIR__ . '/../demo/routes.php';
+        $spec = new Spec(
+            router($routes),
+            new DocumentSchema(api: 'test', name: 'Test', version: '1.0.0'),
+            new ServerSchema(url: '/', description: 'Test server'),
+        );
+        $html = new Html($spec, [
+            'paths' => [
+                '/test' => [
+                    'name' => '/test',
+                    'regex' => '/test',
+                    'endpoints' => [
+                        'GET' => [
+                            'description' => 'Test endpoint',
+                            'responses' => [
+                                401 => [
+                                    [
+                                        'context' => 'Middleware secret:<redacted>',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+        $string = $html->__toString();
+        $this->assertStringContainsString('Middleware secret:&lt;redacted&gt;', $string);
+        $this->assertStringNotContainsString('<redacted>', $string);
+    }
 }
