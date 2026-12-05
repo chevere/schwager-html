@@ -13,15 +13,15 @@
     ],
     "require": {
         "php": "^8.1",
-        "chevere/action": "^3.0.0",
-        "chevere/caller": "^1.0.0",
-        "chevere/container": "^1.0.0",
+        "chevere/action": "^3.1.0",
+        "chevere/caller": "^1.0.1",
+        "chevere/container": "^1.0.6",
         "chevere/data-structure": "^1.1.1",
-        "chevere/http": "^0.9.x-dev",
-        "chevere/parameter": "^2.0.x-dev",
-        "chevere/router": "^0.10.x-dev",
-        "chevere/schwager": "^0.3.x-dev",
-        "chevere/standard": "^1.0.x-dev",
+        "chevere/http": "^0.9.0",
+        "chevere/parameter": "^2.0.10",
+        "chevere/router": "^0.10.0",
+        "chevere/schwager": "^0.3.0",
+        "chevere/standard": "^1.1.0",
         "symfony/yaml": "^6|^7"
     },
     "require-dev": {
@@ -65,10 +65,13 @@
             "Composer\\Config::disableProcessTimeout",
             "vendor/bin/phpunit -c phpunit.xml"
         ],
-        "cs-update": "mkdir -p .ecs && cd .ecs && curl -O https://raw.githubusercontent.com/chevere/code-style/main/.ecs/ecs-chevere.php",
-        "cs-fix": "vendor/bin/ecs --config='.ecs/ecs.php' src --fix",
-        "open-coverage": "open build/logs/html/index.html",
-        "open-infection": "open build/logs/html/infection.html"
+        "coverage:open": "open build/logs/html/index.html",
+        "infection:open": "open build/logs/html/infection.html",
+        "cs:fix": "vendor/bin/ecs --config='.ecs/ecs.php' src --fix",
+        "cs:update": "mkdir -p .ecs && cd .ecs && curl -O https://raw.githubusercontent.com/chevere/code-style/main/.ecs/ecs-chevere.php",
+        "ci:update": "cd .github/workflows && curl -O https://raw.githubusercontent.com/chevere/package-template/main/.github/workflows/test.yml -O https://raw.githubusercontent.com/chevere/package-template/main/.github/workflows/sonarqube.yml",
+        "infection:dist:update": "curl -O https://raw.githubusercontent.com/chevere/package-template/main/infection.json.dist",
+        "package-template:update": "composer cs:update && composer ci:update && composer infection:dist:update"
     },
     "scripts-descriptions": {
         "all": "Runs all checks",
@@ -77,9 +80,12 @@
         "phpstan": "Runs phpstan",
         "test": "Run test suite",
         "test-coverage": "Run test suite (coverage)",
-        "cs-update": "Update Chevere code style definition",
-        "cs-fix": "Update Chevere code style definition",
-        "open-coverage": "Open code coverage report",
-        "open-infection": "Open infection report"
+        "coverage:open": "Open code coverage report",
+        "infection:open": "Open infection report",
+        "cs:fix": "Update Chevere code style definition",
+        "cs:update": "Update Chevere code style definition",
+        "ci:update": "Update CI workflow files",
+        "infection:dist:update": "Update infection dist file",
+        "package-template:update": "Update template files"
     }
 }
