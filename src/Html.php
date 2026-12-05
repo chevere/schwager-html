@@ -359,7 +359,8 @@ final class Html implements Stringable
             '' => '',
             default => <<<HTML
             <{$tag}{$attribute}>{$content}</{$tag}>
-            HTML,
+            HTML
+            ,
         };
     }
 
