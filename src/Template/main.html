@@ -28,6 +28,9 @@
 .cursor-pointer {
     cursor: pointer;
 }
+.collapsing {
+    transition: none;
+}
 code.type {
     color: #f47c13;
 }
@@ -81,6 +84,30 @@ code.type {
 @media (min-width: 1200px) {
     .sticky-method {
         top: 4rem;
+    }
+}
+.schwager-anchor {
+    margin-left: .5rem;
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .15s ease-in-out;
+}
+.schwager-anchor:hover {
+    color: var(--bs-link-hover-color);
+}
+.sticky-method:hover .schwager-anchor,
+.schwager-anchor:focus-visible {
+    opacity: 1;
+}
+@media (hover: none) {
+    .schwager-anchor {
+        opacity: .5;
+    }
+}
+@media print {
+    .schwager-anchor {
+        display: none;
     }
 }
 .row .fw-normal {

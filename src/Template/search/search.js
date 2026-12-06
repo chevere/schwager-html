@@ -38,6 +38,25 @@
         document.querySelectorAll("[data-content=schwager-search-shortcut]").forEach(function (kbd) {
             kbd.textContent = isMac ? "⌘ K" : "Ctrl K";
         });
+        // Bootstrap's collapse toggle listens on document in the capture phase,
+        // so anchor clicks are caught earlier, on window, to keep it from toggling
+        window.addEventListener("click", function (e) {
+            var anchor = e.target.closest ? e.target.closest(".schwager-anchor") : null;
+            var doc = anchor ? findByAnchor(anchor) : null;
+            if (!doc) {
+                return;
+            }
+            e.stopPropagation();
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                return;
+            }
+            e.preventDefault();
+            var wasOpen = doc.collapses.length > 0 && doc.collapses[0].classList.contains("show");
+            if (!isCurrentHash(doc.id)) {
+                history.pushState(null, "", "#" + doc.id);
+            }
+            reveal(doc, true, !wasOpen);
+        }, true);
         document.addEventListener("click", function (e) {
             if (e.target.closest("[data-action=schwager-search]")) {
                 e.preventDefault();
@@ -88,7 +107,12 @@
                 return;
             }
             var method = badge.textContent.trim();
-            var description = heading.textContent.trim();
+            var anchor = heading.querySelector(".schwager-anchor");
+            var description = Array.prototype.filter.call(heading.childNodes, function (child) {
+                return child !== anchor;
+            }).map(function (child) {
+                return child.textContent;
+            }).join("").trim();
             if (description.indexOf(method) === 0) {
                 description = description.slice(method.length).trim();
             }
@@ -102,7 +126,7 @@
             if (id !== "" && collapses.length > 0 && !document.getElementById(id)) {
                 collapses[0].id = id;
             }
-            built.push({
+            var doc = {
                 id: id,
                 method: method,
                 path: node.textContent.trim(),
@@ -110,8 +134,25 @@
                 item: item,
                 header: node,
                 toggle: toggle,
+                badge: badge,
+                anchor: anchor,
                 collapses: collapses,
-            });
+            };
+            if (id !== "" && collapses.length > 0) {
+                // Keep the URL in sync with the endpoint being opened/closed
+                collapses[0].addEventListener("show.bs.collapse", function () {
+                    if (!isCurrentHash(id)) {
+                        history.replaceState(null, "", "#" + id);
+                    }
+                });
+                collapses[0].addEventListener("hide.bs.collapse", function () {
+                    item.classList.remove("schwager-search-target");
+                    if (isCurrentHash(id)) {
+                        history.replaceState(null, "", window.location.pathname + window.location.search);
+                    }
+                });
+            }
+            built.push(doc);
         });
         built.forEach(function (doc, index) {
             doc.index = index;
@@ -264,6 +305,24 @@
         reveal(doc, true);
     }
 
+    function isCurrentHash(id) {
+        try {
+            return decodeURIComponent(window.location.hash.slice(1)) === id;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function findByAnchor(anchor) {
+        for (var i = 0; i < docs.length; i++) {
+            if (docs[i].anchor === anchor) {
+                return docs[i];
+            }
+        }
+
+        return null;
+    }
+
     function findByHash() {
         var id = "";
         try {
@@ -283,7 +342,7 @@
         return null;
     }
 
-    function reveal(doc, smooth) {
+    function reveal(doc, smooth, highlight) {
         if (!doc) {
             return;
         }
@@ -298,6 +357,10 @@
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var top = doc.item.getBoundingClientRect().top + window.scrollY - doc.header.offsetHeight - 8;
         window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? "smooth" : "instant" });
+        if (highlight === false) {
+            return;
+        }
+        doc.item.style.setProperty("--schwager-search-target-bg", getComputedStyle(doc.badge).backgroundColor);
         doc.item.classList.remove("schwager-search-target");
         void doc.item.offsetWidth;
         doc.item.classList.add("schwager-search-target");

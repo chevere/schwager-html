@@ -116,7 +116,7 @@ final class Html implements Stringable
         $paths = '';
         foreach ($this->array['paths'] as $uri => $path) {
             $variables = $this->variables($path['variables'] ?? []);
-            $endpoints = $this->endpoints($path['name'], $path['endpoints']);
+            $endpoints = $this->endpoints($uri, $path['name'], $path['endpoints']);
             $search = [
                 '%path%',
                 '%name%',
@@ -179,7 +179,7 @@ final class Html implements Stringable
     /**
      * @param array<string, array<string, array<string, string>>> $endpoints
      */
-    private function endpoints(string $pathId, array $endpoints): string
+    private function endpoints(string $uri, string $pathId, array $endpoints): string
     {
         $return = '';
         foreach ($endpoints as $method => $endpoint) {
@@ -193,6 +193,7 @@ final class Html implements Stringable
             $replace = [
                 '%method%' => $method,
                 '%md5%' => md5($pathId . $method),
+                '%anchor%' => htmlspecialchars($method . $uri, ENT_QUOTES),
                 '%description%' => $endpoint['description'],
             ];
             $return = strtr($return, $replace);
