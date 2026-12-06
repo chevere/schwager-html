@@ -21,9 +21,27 @@
     --bg-PATCH: var(--bs-warning-bg-subtle);
     --text-PATCH: var(--bs-warning-text-emphasis);
     --border-PATCH: var(--bs-warning-border-subtle);
-    --bg-OPTIONS: var(--bs-info-bg-subtle);
-    --text-OPTIONS: var(--bs-info-text-emphasis);
-    --border-OPTIONS: var(--bs-info-border-subtle);
+    --bg-OPTIONS: var(--bs-secondary-bg-subtle);
+    --text-OPTIONS: var(--bs-secondary-text-emphasis);
+    --border-OPTIONS: var(--bs-secondary-border-subtle);
+}
+/* Bootstrap has no subtle tokens for orange/indigo: these follow its tint/shade scale */
+:root,
+[data-bs-theme=light] {
+    --bg-PUT: #ffe5d0;
+    --text-PUT: #653208;
+    --border-PUT: #fecba1;
+    --bg-HEAD: #e0cffc;
+    --text-HEAD: #290661;
+    --border-HEAD: #c29ffa;
+}
+[data-bs-theme=dark] {
+    --bg-PUT: #331904;
+    --text-PUT: #feb272;
+    --border-PUT: #984c0c;
+    --bg-HEAD: #140330;
+    --text-HEAD: #a370f7;
+    --border-HEAD: #3d0a91;
 }
 .cursor-pointer {
     cursor: pointer;
@@ -59,23 +77,30 @@ code.type {
     border-color: var(--border-DELETE);
     color: var(--text-DELETE);
 }
-.http-method.method-GET,
-.http-method.method-HEAD {
+.http-method.method-GET {
     background: var(--bg-GET);
     border-color: var(--border-GET);
     color: var(--text-GET);
 }
-
+.http-method.method-HEAD {
+    background: var(--bg-HEAD);
+    border-color: var(--border-HEAD);
+    color: var(--text-HEAD);
+}
 .http-method.method-POST {
     background: var(--bg-POST);
     border-color: var(--border-POST);
     color: var(--text-POST);
 }
-.http-method.method-PATCH,
-.http-method.method-PUT {
+.http-method.method-PATCH {
     background: var(--bg-PATCH);
     border-color: var(--border-PATCH);
     color: var(--text-PATCH);
+}
+.http-method.method-PUT {
+    background: var(--bg-PUT);
+    border-color: var(--border-PUT);
+    color: var(--text-PUT);
 }
 .http-method.method-OPTIONS,
 .http-method.method-CONNECT,
