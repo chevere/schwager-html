@@ -35,11 +35,24 @@ code.type {
     color: #f47c13;
 }
 .http-method {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 6.5em; /* fits CONNECT, the longest method name */
     border-style: solid;
     border-width: 1px;
     font-weight: 600;
     font-size: 1rem;
     white-space: nowrap;
+}
+.schwager-endpoint-heading {
+    display: flex;
+    align-items: center;
+}
+.schwager-endpoint-heading .http-method {
+    flex: 0 0 auto;
+    font-size: 0.875rem;
 }
 .http-method.method-DELETE {
     background: var(--bg-DELETE);

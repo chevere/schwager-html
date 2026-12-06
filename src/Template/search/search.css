@@ -207,7 +207,7 @@ html.schwager-search-open {
     padding: 8px 12px;
     color: var(--bs-body-color);
     text-decoration: none;
-    border: 1px solid var(--bs-border-color);
+    border: 1px solid transparent;
     border-radius: 8px;
     scroll-margin: 8px;
 }
@@ -216,11 +216,11 @@ html.schwager-search-open {
     text-decoration: none;
 }
 .schwager-search-result.--active {
-    background: var(--bs-tertiary-bg);
+    background: var(--bs-secondary-bg);
     border-color: var(--bs-primary);
 }
 .schwager-search-result .http-method {
-    flex: 0 0 4.75em;
+    flex: 0 0 auto;
     font-size: 0.75rem;
 }
 .schwager-search-result-body {
@@ -251,9 +251,6 @@ html.schwager-search-open {
     background: none;
     font-weight: bold;
 }
-.schwager-search-result.--active mark {
-    text-decoration: underline;
-}
 .schwager-search-result-enter {
     flex: 0 0 auto;
     visibility: hidden;
@@ -261,6 +258,7 @@ html.schwager-search-open {
 }
 .schwager-search-result.--active .schwager-search-result-enter {
     visibility: visible;
+    color: var(--bs-primary);
 }
 .schwager-search-footer {
     display: flex;

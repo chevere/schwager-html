@@ -108,7 +108,8 @@
             }
             var method = badge.textContent.trim();
             var anchor = heading.querySelector(".schwager-anchor");
-            var description = Array.prototype.filter.call(heading.childNodes, function (child) {
+            var text = heading.querySelector(".schwager-endpoint-description") || heading;
+            var description = Array.prototype.filter.call(text.childNodes, function (child) {
                 return child !== anchor;
             }).map(function (child) {
                 return child.textContent;
