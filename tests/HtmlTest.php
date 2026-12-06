@@ -79,4 +79,16 @@ final class HtmlTest extends TestCase
         $this->assertStringContainsString('Middleware secret:&lt;redacted&gt;', $string);
         $this->assertStringNotContainsString('<redacted>', $string);
     }
+
+    public function testNoServers(): void
+    {
+        $routes = require __DIR__ . '/../demo/routes.php';
+        $spec = new Spec(
+            router($routes),
+            new DocumentSchema(api: 'test', name: 'Test', version: '1.0.0'),
+        );
+        $string = (new Html($spec))->__toString();
+        $this->assertStringNotContainsString('>Servers</h2>', $string);
+        $this->assertStringNotContainsString('%servers', $string);
+    }
 }

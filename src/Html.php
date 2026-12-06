@@ -111,7 +111,9 @@ final class Html implements Stringable
             ];
             $servers .= str_replace($search, $replace, $this->serverHtml);
         }
-        $servers = str_replace('%servers%', $servers, $this->serversHtml);
+        if ($servers !== '') {
+            $servers = str_replace('%servers%', $servers, $this->serversHtml);
+        }
         $this->html = str_replace('%servers.html%', $servers, $this->html);
         $paths = '';
         foreach ($this->array['paths'] as $uri => $path) {
