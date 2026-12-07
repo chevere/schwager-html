@@ -129,7 +129,6 @@ code.type {
     display: inline-flex;
     align-items: center;
     gap: .375rem;
-    margin-left: 1rem;
     padding: .125rem .5rem;
     font-size: .875rem;
     color: var(--bs-secondary-color);
@@ -208,15 +207,18 @@ pre code {
             <kbd class="d-none d-sm-inline-block" data-content="schwager-search-shortcut">Ctrl K</kbd>
         </button>
     </div>
-    <div class="d-flex align-items-baseline mt-4 mb-4">
-        <div>
-            <h1 class="mb-0">%name%</h1>
-        </div>
-        <div>
-            <span class="ms-2 text-muted fs-4">%version%</span>
+    <header class="mt-4 mb-4">
+        <div class="d-flex align-items-baseline">
+            <div>
+                <h1 class="mb-0">%name%</h1>
+            </div>
+            <div>
+                <span class="ms-2 text-muted fs-4">%version%</span>
+            </div>
         </div>
         %spec-link.html%
-    </div>
+    </header>
+    %authorization.html%
     %servers.html%
     %paths.html%
     <footer>

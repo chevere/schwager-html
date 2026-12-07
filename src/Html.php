@@ -118,6 +118,11 @@ final class Html implements Stringable
             $servers = str_replace('%servers%', $servers, $this->serversHtml);
         }
         $this->html = str_replace('%servers.html%', $servers, $this->html);
+        $this->html = str_replace(
+            '%authorization.html%',
+            $this->securitySchemes(),
+            $this->html
+        );
         $paths = '';
         foreach ($this->array['paths'] as $uri => $path) {
             $variables = $this->variables($path['variables'] ?? []);
@@ -318,6 +323,48 @@ final class Html implements Stringable
         }
 
         return str_replace('%response-list.html%', $responses, $this->responseHtml);
+    }
+
+    private function securitySchemes(): string
+    {
+        $fields = [
+            'type' => 'Type',
+            'description' => 'Description',
+            'in' => 'In',
+            'name' => 'Name',
+            'scheme' => 'Scheme',
+            'bearerFormat' => 'Bearer format',
+            'openIdConnectUrl' => 'OpenID Connect URL',
+            'flows' => 'Flows',
+        ];
+        $codeFields = ['type', 'in', 'name', 'scheme', 'bearerFormat'];
+        $items = '';
+        $template = $this->getTemplate('authorization-item.html');
+        foreach ($this->spec->securitySchemes() as $schema) {
+            $scheme = $schema->toArray();
+            $rows = '';
+            foreach ($fields as $key => $title) {
+                $value = $scheme[$key] ?? null;
+                $dd = match (true) {
+                    is_array($value) && $value !== [] => $this->code(
+                        $this->escape(Yaml::dump($value, 20, 2)),
+                        'language-yaml'
+                    ),
+                    is_string($value) && in_array($key, $codeFields, true) => $this->code($this->escape($value)),
+                    is_string($value) => $this->escape($value),
+                    default => '',
+                };
+                if ($dd !== '' && $key === 'flows') {
+                    $dd = '<pre>' . $dd . '</pre>';
+                }
+                $rows .= $this->description($title, $dd);
+            }
+            $items .= str_replace('%fields%', $rows, $template);
+        }
+
+        return $items === ''
+            ? ''
+            : str_replace('%items%', $items, $this->getTemplate('authorization.html'));
     }
 
     private function specLink(string $url): string

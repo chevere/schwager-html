@@ -71,6 +71,21 @@ Pass `specUrl` to render a link to the spec file (YAML, JSON) in the page header
 $html = new Html($spec, specUrl: 'api.yaml');
 ```
 
+* Document authorization (optional)
+
+Add [OpenAPI Security Schemes](https://learn.openapis.org/specification/security.html) to the spec and they're listed in an Authorization section.
+
+```php
+use Chevere\Schwager\SecuritySchemeSchema;
+
+$spec = $spec->withSecurityScheme('apiKey', new SecuritySchemeSchema(
+    type: 'apiKey',
+    name: 'X-API-Key',
+    in: 'header',
+));
+$html = new Html($spec);
+```
+
 ## Documentation
 
 Documentation is available at [chevere.org](https://chevere.org/packages/schwager.html).

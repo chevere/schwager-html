@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Chevere\Tests;
 
 use Chevere\Schwager\DocumentSchema;
+use Chevere\Schwager\SecuritySchemeSchema;
 use Chevere\Schwager\ServerSchema;
 use Chevere\Schwager\Spec;
 use Chevere\SchwagerHTML\Html;
@@ -115,5 +116,52 @@ final class HtmlTest extends TestCase
         $string = (new Html($spec))->__toString();
         $this->assertStringNotContainsString('<a class="schwager-spec-link"', $string);
         $this->assertStringNotContainsString('%spec-link', $string);
+    }
+
+    public function testAuthorization(): void
+    {
+        $routes = require __DIR__ . '/../demo/routes.php';
+        $spec = new Spec(
+            router($routes),
+            new DocumentSchema(api: 'test', name: 'Test', version: '1.0.0'),
+        );
+        $spec = $spec
+            ->withSecurityScheme('apiKey', new SecuritySchemeSchema(
+                type: 'apiKey',
+                description: 'Sent as <key>',
+                name: 'X-API-Key',
+                in: 'header',
+            ))
+            ->withSecurityScheme('oauth', new SecuritySchemeSchema(
+                type: 'oauth2',
+                flows: [
+                    'clientCredentials' => [
+                        'tokenUrl' => 'https://example.com/token',
+                        'scopes' => [],
+                    ],
+                ],
+            ));
+        $string = (new Html($spec))->__toString();
+        $this->assertStringContainsString('>Authorization</h2>', $string);
+        $this->assertStringNotContainsString('h5 mt-1 mb-2', $string);
+        $this->assertStringContainsString('<dd class="col-sm-10"><code>X-API-Key</code></dd>', $string);
+        $this->assertStringContainsString('<dd class="col-sm-10"><code>header</code></dd>', $string);
+        $this->assertStringContainsString('<dd class="col-sm-10">Sent as &lt;key&gt;</dd>', $string);
+        $this->assertStringContainsString('tokenUrl: &apos;https://example.com/token&apos;', $string);
+        $this->assertStringNotContainsString('<dt class="col-sm-2" title="Scheme">', $string);
+        $this->assertStringNotContainsString('%authorization', $string);
+        $this->assertStringNotContainsString('%fields', $string);
+    }
+
+    public function testNoAuthorization(): void
+    {
+        $routes = require __DIR__ . '/../demo/routes.php';
+        $spec = new Spec(
+            router($routes),
+            new DocumentSchema(api: 'test', name: 'Test', version: '1.0.0'),
+        );
+        $string = (new Html($spec))->__toString();
+        $this->assertStringNotContainsString('>Authorization</h2>', $string);
+        $this->assertStringNotContainsString('%authorization', $string);
     }
 }
