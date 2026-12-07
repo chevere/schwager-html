@@ -128,7 +128,7 @@ final class HtmlTest extends TestCase
         $spec = $spec
             ->withSecurityScheme('apiKey', new SecuritySchemeSchema(
                 type: 'apiKey',
-                description: 'Sent as <key>',
+                description: 'Sent as <key>. See https://example.com/docs?a=1&b=2#key.',
                 name: 'X-API-Key',
                 in: 'header',
             ))
@@ -146,7 +146,10 @@ final class HtmlTest extends TestCase
         $this->assertStringNotContainsString('h5 mt-1 mb-2', $string);
         $this->assertStringContainsString('<dd class="col-sm-10"><code>X-API-Key</code></dd>', $string);
         $this->assertStringContainsString('<dd class="col-sm-10"><code>header</code></dd>', $string);
-        $this->assertStringContainsString('<dd class="col-sm-10">Sent as &lt;key&gt;</dd>', $string);
+        $this->assertStringContainsString(
+            '<dd class="col-sm-10">Sent as &lt;key&gt;. See <a href="https://example.com/docs?a=1&amp;b=2#key">https://example.com/docs?a=1&amp;b=2#key</a>.</dd>',
+            $string
+        );
         $this->assertStringContainsString('tokenUrl: &apos;https://example.com/token&apos;', $string);
         $this->assertStringNotContainsString('<dt class="col-sm-2" title="Scheme">', $string);
         $this->assertStringNotContainsString('%authorization', $string);

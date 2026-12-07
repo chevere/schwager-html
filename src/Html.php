@@ -351,7 +351,7 @@ final class Html implements Stringable
                         'language-yaml'
                     ),
                     is_string($value) && in_array($key, $codeFields, true) => $this->code($this->escape($value)),
-                    is_string($value) => $this->escape($value),
+                    is_string($value) => $this->linkify($value),
                     default => '',
                 };
                 if ($dd !== '' && $key === 'flows') {
@@ -387,6 +387,28 @@ final class Html implements Stringable
     private function escape(string $text): string
     {
         return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+    }
+
+    /**
+     * Escapes text, turning bare http(s) URLs into links.
+     */
+    private function linkify(string $text): string
+    {
+        $parts = preg_split(
+            '~(https?://[^\s<>"\']*[^\s<>"\'.,;:!?)])~',
+            $text,
+            -1,
+            PREG_SPLIT_DELIM_CAPTURE
+        ) ?: [$text];
+        $html = '';
+        foreach ($parts as $index => $part) {
+            $escaped = $this->escape($part);
+            $html .= $index % 2 === 1
+                ? '<a href="' . $escaped . '">' . $escaped . '</a>'
+                : $escaped;
+        }
+
+        return $html;
     }
 
     private function code(string $content, string $class = ''): string
