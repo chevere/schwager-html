@@ -91,4 +91,29 @@ final class HtmlTest extends TestCase
         $this->assertStringNotContainsString('>Servers</h2>', $string);
         $this->assertStringNotContainsString('%servers', $string);
     }
+
+    public function testSpecLink(): void
+    {
+        $routes = require __DIR__ . '/../demo/routes.php';
+        $spec = new Spec(
+            router($routes),
+            new DocumentSchema(api: 'test', name: 'Test', version: '1.0.0'),
+        );
+        $string = (new Html($spec, specUrl: 'docs/api.yaml?v="1"'))->__toString();
+        $this->assertStringContainsString('class="schwager-spec-link" href="docs/api.yaml?v=&quot;1&quot;"', $string);
+        $this->assertStringContainsString('<span>api.yaml</span>', $string);
+        $this->assertStringNotContainsString('%spec-link', $string);
+    }
+
+    public function testNoSpecLink(): void
+    {
+        $routes = require __DIR__ . '/../demo/routes.php';
+        $spec = new Spec(
+            router($routes),
+            new DocumentSchema(api: 'test', name: 'Test', version: '1.0.0'),
+        );
+        $string = (new Html($spec))->__toString();
+        $this->assertStringNotContainsString('<a class="schwager-spec-link"', $string);
+        $this->assertStringNotContainsString('%spec-link', $string);
+    }
 }

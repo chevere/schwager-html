@@ -63,6 +63,14 @@ $html = new Html($spec);
 $html->__toString();
 ```
 
+* Link the spec source (optional)
+
+Pass `specUrl` to render a link to the spec file (YAML, JSON) in the page header. The link label is the file name.
+
+```php
+$html = new Html($spec, specUrl: 'api.yaml');
+```
+
 ## Documentation
 
 Documentation is available at [chevere.org](https://chevere.org/packages/schwager.html).

@@ -58,7 +58,8 @@ final class Html implements Stringable
      */
     public function __construct(
         private Spec $spec,
-        private array $array = []
+        private array $array = [],
+        string $specUrl = '',
     ) {
         if ($this->array === []) {
             $this->array = arrayFilterBoth($spec->toArray(), function ($v, $k) {
@@ -79,10 +80,12 @@ final class Html implements Stringable
         $search = [
             '%name%',
             '%version%',
+            '%spec-link.html%',
         ];
         $replace = [
             $this->spec->document()->name,
             $this->spec->document()->version,
+            $this->specLink($specUrl),
         ];
         $this->html = str_replace($search, $replace, $this->html);
         $this->descriptionHtml = $this->getTemplate('description.html');
@@ -315,6 +318,23 @@ final class Html implements Stringable
         }
 
         return str_replace('%response-list.html%', $responses, $this->responseHtml);
+    }
+
+    private function specLink(string $url): string
+    {
+        if ($url === '') {
+            return '';
+        }
+        $path = parse_url($url, PHP_URL_PATH);
+        $label = is_string($path) && basename($path) !== ''
+            ? basename($path)
+            : $url;
+
+        return str_replace(
+            ['%url%', '%label%'],
+            [$this->escape($url), $this->escape($label)],
+            $this->getTemplate('spec-link.html')
+        );
     }
 
     private function escape(string $text): string

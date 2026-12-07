@@ -125,6 +125,25 @@ code.type {
         top: 4rem;
     }
 }
+.schwager-spec-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    margin-left: 1rem;
+    padding: .125rem .5rem;
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.schwager-spec-link:hover,
+.schwager-spec-link:focus-visible {
+    color: var(--bs-link-hover-color);
+    border-color: currentColor;
+}
 .schwager-anchor {
     margin-left: .5rem;
     color: var(--bs-secondary-color);
@@ -196,6 +215,7 @@ pre code {
         <div>
             <span class="ms-2 text-muted fs-4">%version%</span>
         </div>
+        %spec-link.html%
     </div>
     %servers.html%
     %paths.html%

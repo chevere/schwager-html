@@ -26,45 +26,87 @@
     --bg-PATCH: var(--bs-warning-bg-subtle);
     --text-PATCH: var(--bs-warning-text-emphasis);
     --border-PATCH: var(--bs-warning-border-subtle);
-    --bg-OPTIONS: var(--bs-info-bg-subtle);
-    --text-OPTIONS: var(--bs-info-text-emphasis);
-    --border-OPTIONS: var(--bs-info-border-subtle);
+    --bg-OPTIONS: var(--bs-secondary-bg-subtle);
+    --text-OPTIONS: var(--bs-secondary-text-emphasis);
+    --border-OPTIONS: var(--bs-secondary-border-subtle);
+}
+/* Bootstrap has no subtle tokens for orange/indigo: these follow its tint/shade scale */
+:root,
+[data-bs-theme=light] {
+    --bg-PUT: #ffe5d0;
+    --text-PUT: #653208;
+    --border-PUT: #fecba1;
+    --bg-HEAD: #e0cffc;
+    --text-HEAD: #290661;
+    --border-HEAD: #c29ffa;
+}
+[data-bs-theme=dark] {
+    --bg-PUT: #331904;
+    --text-PUT: #feb272;
+    --border-PUT: #984c0c;
+    --bg-HEAD: #140330;
+    --text-HEAD: #a370f7;
+    --border-HEAD: #3d0a91;
 }
 .cursor-pointer {
     cursor: pointer;
+}
+.collapsing {
+    transition: none;
 }
 code.type {
     color: #f47c13;
 }
 .http-method {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 6.5em; /* fits CONNECT, the longest method name */
     border-style: solid;
     border-width: 1px;
     font-weight: 600;
     font-size: 1rem;
     white-space: nowrap;
 }
+.schwager-endpoint-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--bs-list-group-item-padding-x);
+}
+.schwager-endpoint-heading .http-method {
+    flex: 0 0 auto;
+    font-size: 0.875rem;
+}
 .http-method.method-DELETE {
     background: var(--bg-DELETE);
     border-color: var(--border-DELETE);
     color: var(--text-DELETE);
 }
-.http-method.method-GET,
-.http-method.method-HEAD {
+.http-method.method-GET {
     background: var(--bg-GET);
     border-color: var(--border-GET);
     color: var(--text-GET);
 }
-
+.http-method.method-HEAD {
+    background: var(--bg-HEAD);
+    border-color: var(--border-HEAD);
+    color: var(--text-HEAD);
+}
 .http-method.method-POST {
     background: var(--bg-POST);
     border-color: var(--border-POST);
     color: var(--text-POST);
 }
-.http-method.method-PATCH,
-.http-method.method-PUT {
+.http-method.method-PATCH {
     background: var(--bg-PATCH);
     border-color: var(--border-PATCH);
     color: var(--text-PATCH);
+}
+.http-method.method-PUT {
+    background: var(--bg-PUT);
+    border-color: var(--border-PUT);
+    color: var(--text-PUT);
 }
 .http-method.method-OPTIONS,
 .http-method.method-CONNECT,
@@ -86,6 +128,49 @@ code.type {
 @media (min-width: 1200px) {
     .sticky-method {
         top: 4rem;
+    }
+}
+.schwager-spec-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    margin-left: 1rem;
+    padding: .125rem .5rem;
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.schwager-spec-link:hover,
+.schwager-spec-link:focus-visible {
+    color: var(--bs-link-hover-color);
+    border-color: currentColor;
+}
+.schwager-anchor {
+    margin-left: .5rem;
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .15s ease-in-out;
+}
+.schwager-anchor:hover {
+    color: var(--bs-link-hover-color);
+}
+.sticky-method:hover .schwager-anchor,
+.schwager-anchor:focus-visible {
+    opacity: 1;
+}
+@media (hover: none) {
+    .schwager-anchor {
+        opacity: .5;
+    }
+}
+@media print {
+    .schwager-anchor {
+        display: none;
     }
 }
 .row .fw-normal {
@@ -124,8 +209,319 @@ pre code {
   Maintainer: @highlightjs/core-team
   Version: 2021.09.0
 */pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#a1a19a;background:#002635}.hljs ::selection,.hljs::selection{background-color:#517f8d;color:#a1a19a}.hljs-comment{color:#6c8b91}.hljs-tag{color:#869696}.hljs-operator,.hljs-punctuation,.hljs-subst{color:#a1a19a}.hljs-operator{opacity:.7}.hljs-bullet,.hljs-deletion,.hljs-name,.hljs-selector-tag,.hljs-template-variable,.hljs-variable{color:#ff5a67}.hljs-attr,.hljs-link,.hljs-literal,.hljs-number,.hljs-symbol,.hljs-variable.constant_{color:#f08e48}.hljs-class .hljs-title,.hljs-title,.hljs-title.class_{color:#ffcc1b}.hljs-strong{font-weight:700;color:#ffcc1b}.hljs-addition,.hljs-code,.hljs-string,.hljs-title.class_.inherited__{color:#7fc06e}.hljs-built_in,.hljs-doctag,.hljs-keyword.hljs-atrule,.hljs-quote,.hljs-regexp{color:#14747e}.hljs-attribute,.hljs-function .hljs-title,.hljs-section,.hljs-title.function_,.ruby .hljs-property{color:#5dd7b9}.diff .hljs-meta,.hljs-keyword,.hljs-template-tag,.hljs-type{color:#9a70a4}.hljs-emphasis{color:#9a70a4;font-style:italic}.hljs-meta,.hljs-meta .hljs-keyword,.hljs-meta .hljs-string{color:#c43060}.hljs-meta .hljs-keyword,.hljs-meta-keyword{font-weight:700}</style>
+<style media="all">:root {
+    --schwager-search-button-size: 32px;
+    --schwager-h1-size: calc(1.375rem + 1.5vw);
+    --schwager-h2-size: calc(1.325rem + .9vw);
+    --schwager-dock-offset: calc(1.5rem + var(--schwager-h1-size) * .6 - var(--schwager-search-button-size) / 2);
+}
+@media (min-width: 1200px) {
+    :root {
+        --schwager-h1-size: 2.5rem;
+        --schwager-h2-size: 2rem;
+    }
+}
+@media (max-width: 575.98px) {
+    :root {
+        --schwager-search-button-size: 36px;
+    }
+}
+/* Zero-height sticky dock: aligned to the h1 at the top, then centered in the sticky path bar */
+.schwager-search-dock {
+    position: sticky;
+    top: calc(var(--schwager-h2-size) / 2 + 1rem - var(--schwager-search-button-size) / 2);
+    z-index: 1030;
+    display: flex;
+    justify-content: flex-end;
+    height: 0;
+    margin-top: var(--schwager-dock-offset);
+    margin-bottom: calc(var(--schwager-dock-offset) * -1);
+    pointer-events: none;
+}
+.schwager-search-dock > * {
+    pointer-events: auto;
+}
+body > h2.sticky-top {
+    padding-inline-end: calc(var(--schwager-search-button-size) + 1rem);
+    overflow-wrap: anywhere;
+}
+.schwager-search-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--schwager-search-button-size);
+    padding: 0 6px 0 10px;
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color);
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+@media (max-width: 575.98px) {
+    .schwager-search-button {
+        justify-content: center;
+        width: var(--schwager-search-button-size);
+        padding: 0;
+    }
+    .schwager-search-button svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+.schwager-search-button:hover {
+    color: var(--bs-body-color);
+}
+.schwager-search-button svg {
+    flex: 0 0 auto;
+}
+.schwager-search-button kbd,
+.schwager-search kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 1px 5px;
+    font-family: inherit;
+    font-size: 0.75em;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--bs-secondary-color);
+    background: none;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-sm);
+}
+html.schwager-search-open {
+    overflow: hidden;
+}
+.schwager-search[hidden] {
+    display: none;
+}
+.schwager-search {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px;
+}
+.schwager-search-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .5);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+.schwager-search-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 720px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    color: var(--bs-body-color);
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .3);
+    overflow: hidden;
+}
+@media (max-width: 575.98px) {
+    .schwager-search {
+        padding: 0;
+    }
+    .schwager-search-panel {
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+    }
+    .schwager-search-footer {
+        display: none !important;
+    }
+}
+.schwager-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px;
+    padding: 0 6px 0 12px;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-primary);
+    border-radius: 8px;
+}
+.schwager-search-bar-icon {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    color: var(--bs-primary);
+    cursor: text;
+}
+.schwager-search-bar-icon svg,
+.schwager-search-clear svg,
+.schwager-search-result-enter svg {
+    display: block;
+}
+.schwager-search-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    font: inherit;
+    color: var(--bs-body-color);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+}
+.schwager-search-input::placeholder {
+    color: var(--bs-secondary-color);
+}
+.schwager-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    color: var(--bs-secondary-color);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+.schwager-search-clear:hover {
+    color: var(--bs-body-color);
+}
+.schwager-search-results {
+    flex: 1;
+    min-height: 0;
+    padding: 0 12px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.schwager-search-heading {
+    padding: 4px 4px 8px;
+    font-size: 0.75em;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+}
+.schwager-search-empty {
+    padding: 32px 12px;
+    text-align: center;
+    color: var(--bs-secondary-color);
+}
+.schwager-search-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+    padding: 8px 12px;
+    color: var(--bs-body-color);
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    scroll-margin: 8px;
+}
+.schwager-search-result:hover {
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+.schwager-search-result.--active {
+    background: var(--bs-secondary-bg);
+    border-color: var(--bs-primary);
+}
+.schwager-search-result .http-method {
+    flex: 0 0 auto;
+    font-size: 0.75rem;
+}
+.schwager-search-result-body {
+    flex: 1;
+    min-width: 0;
+}
+.schwager-search-result-path {
+    display: block;
+    overflow: hidden;
+    font-family: var(--bs-font-monospace);
+    font-size: 0.875em;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.schwager-search-result-text {
+    display: block;
+    overflow: hidden;
+    font-size: 0.8125em;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--bs-secondary-color);
+}
+.schwager-search-result mark {
+    padding: 0;
+    color: var(--bs-primary-text-emphasis);
+    background: none;
+    font-weight: bold;
+}
+.schwager-search-result-enter {
+    flex: 0 0 auto;
+    visibility: hidden;
+    color: var(--bs-secondary-color);
+}
+.schwager-search-result.--active .schwager-search-result-enter {
+    visibility: visible;
+    color: var(--bs-primary);
+}
+.schwager-search-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 10px 16px;
+    font-size: 0.75em;
+    color: var(--bs-secondary-color);
+    border-top: 1px solid var(--bs-border-color);
+}
+.schwager-search-footer kbd {
+    margin-inline-end: 2px;
+    font-size: 1em;
+}
+.schwager-search-footer .schwager-search-count {
+    margin-inline-start: auto;
+}
+.schwager-search-target,
+.schwager-search-target .sticky-method {
+    animation: schwager-search-target 2.5s ease-out;
+}
+@keyframes schwager-search-target {
+    0%, 40% {
+        box-shadow: inset 0 0 0 100vmax var(--schwager-search-target-bg, var(--bs-primary-bg-subtle));
+    }
+    100% {
+        box-shadow: inset 0 0 0 100vmax transparent;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .schwager-search-target,
+    .schwager-search-target .sticky-method {
+        animation: none;
+        box-shadow: inset 0 0 0 100vmax var(--schwager-search-target-bg, var(--bs-primary-bg-subtle));
+    }
+}
+@media print {
+    .schwager-search-dock,
+    .schwager-search {
+        display: none !important;
+    }
+}
+</style>
 </head>
 <body class="container-xxl">
+    <div class="schwager-search-dock">
+        <button type="button" class="schwager-search-button" data-action="schwager-search" title="Search endpoints" aria-label="Search endpoints" aria-keyshortcuts="Control+K Meta+K">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg>
+            <span class="d-none d-sm-inline">Search</span>
+            <kbd class="d-none d-sm-inline-block" data-content="schwager-search-shortcut">Ctrl K</kbd>
+        </button>
+    </div>
     <div class="d-flex align-items-baseline mt-4 mb-4">
         <div>
             <h1 class="mb-0">🐶 Schwager Petstore</h1>
@@ -133,6 +529,7 @@ pre code {
         <div>
             <span class="ms-2 text-muted fs-4">1.0.0</span>
         </div>
+        
     </div>
     <div class="mb-4">
     <h2 class="h2">Servers</h2>
@@ -168,9 +565,9 @@ pre code {
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-667ad3025b28b6728e22cd4db0e247ce" aria-expanded="false" aria-controls="GET-667ad3025b28b6728e22cd4db0e247ce">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-667ad3025b28b6728e22cd4db0e247ce" aria-expanded="false" aria-controls="GET/login">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-GET fs-5 me-2">GET</span>Logs user into the system</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-GET">GET</span><span class="schwager-endpoint-description">Logs user into the system<a class="schwager-anchor" href="#GET/login" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="GET-667ad3025b28b6728e22cd4db0e247ce mt-2 collapse">
@@ -196,7 +593,7 @@ pre code {
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -214,7 +611,7 @@ regex: '^.*$'
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -245,9 +642,9 @@ regex: '^.*$'
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-71c9f52556a337ac062c51190bc27bdc" aria-expanded="false" aria-controls="GET-71c9f52556a337ac062c51190bc27bdc">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-71c9f52556a337ac062c51190bc27bdc" aria-expanded="false" aria-controls="GET/logout">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-GET fs-5 me-2">GET</span>Logs out current logged in user session</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-GET">GET</span><span class="schwager-endpoint-description">Logs out current logged in user session<a class="schwager-anchor" href="#GET/logout" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="GET-71c9f52556a337ac062c51190bc27bdc mt-2 collapse">
@@ -273,7 +670,7 @@ regex: '^.*$'
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -307,9 +704,9 @@ regex: '^.*$'
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-e300afda4a6ea9a3f53bfbf959ee2f8b" aria-expanded="false" aria-controls="POST-e300afda4a6ea9a3f53bfbf959ee2f8b">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-e300afda4a6ea9a3f53bfbf959ee2f8b" aria-expanded="false" aria-controls="POST/pet">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-POST fs-5 me-2">POST</span>Add a new pet to the store</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-POST">POST</span><span class="schwager-endpoint-description">Add a new pet to the store<a class="schwager-anchor" href="#POST/pet" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="POST-e300afda4a6ea9a3f53bfbf959ee2f8b mt-2 collapse">
@@ -383,7 +780,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">405</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">405</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -406,9 +803,9 @@ parameters:
 
 </li>
 <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".PUT-296164c6aeb67403b76948947be32a28" aria-expanded="false" aria-controls="PUT-296164c6aeb67403b76948947be32a28">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".PUT-296164c6aeb67403b76948947be32a28" aria-expanded="false" aria-controls="PUT/pet">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-PUT fs-5 me-2">PUT</span>Update an existing pet</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-PUT">PUT</span><span class="schwager-endpoint-description">Update an existing pet<a class="schwager-anchor" href="#PUT/pet" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="PUT-296164c6aeb67403b76948947be32a28 mt-2 collapse">
@@ -482,7 +879,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -499,7 +896,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">404</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">404</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -511,7 +908,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">405</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">405</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -542,9 +939,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-35e86c7cde8742ecae1e1f7e4ea680f2" aria-expanded="false" aria-controls="GET-35e86c7cde8742ecae1e1f7e4ea680f2">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-35e86c7cde8742ecae1e1f7e4ea680f2" aria-expanded="false" aria-controls="GET/pet/findByStatus">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-GET fs-5 me-2">GET</span>Finds Pets by status</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-GET">GET</span><span class="schwager-endpoint-description">Finds Pets by status<a class="schwager-anchor" href="#GET/pet/findByStatus" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="GET-35e86c7cde8742ecae1e1f7e4ea680f2 mt-2 collapse">
@@ -575,7 +972,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -650,7 +1047,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -681,9 +1078,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-f0854937462a90ab65e7f27843f1f74b" aria-expanded="false" aria-controls="GET-f0854937462a90ab65e7f27843f1f74b">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-f0854937462a90ab65e7f27843f1f74b" aria-expanded="false" aria-controls="GET/pet/findByTags">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-GET fs-5 me-2">GET</span>Finds Pets by tag</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-GET">GET</span><span class="schwager-endpoint-description">Finds Pets by tag<a class="schwager-anchor" href="#GET/pet/findByTags" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="GET-f0854937462a90ab65e7f27843f1f74b mt-2 collapse">
@@ -715,7 +1112,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -790,7 +1187,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -840,9 +1237,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".DELETE-63bdaf02a1ece5507aa5dad90db5141b" aria-expanded="false" aria-controls="DELETE-63bdaf02a1ece5507aa5dad90db5141b">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".DELETE-63bdaf02a1ece5507aa5dad90db5141b" aria-expanded="false" aria-controls="DELETE/pet/{petId}">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-DELETE fs-5 me-2">DELETE</span>Deletes a pet</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-DELETE">DELETE</span><span class="schwager-endpoint-description">Deletes a pet<a class="schwager-anchor" href="#DELETE/pet/{petId}" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="DELETE-63bdaf02a1ece5507aa5dad90db5141b mt-2 collapse">
@@ -872,7 +1269,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -889,7 +1286,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">404</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">404</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -907,9 +1304,9 @@ parameters:
 
 </li>
 <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-bc95f1c242529d9c8c50d52d5263bf93" aria-expanded="false" aria-controls="GET-bc95f1c242529d9c8c50d52d5263bf93">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-bc95f1c242529d9c8c50d52d5263bf93" aria-expanded="false" aria-controls="GET/pet/{petId}">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-GET fs-5 me-2">GET</span>Finds pet by ID</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-GET">GET</span><span class="schwager-endpoint-description">Finds pet by ID<a class="schwager-anchor" href="#GET/pet/{petId}" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="GET-bc95f1c242529d9c8c50d52d5263bf93 mt-2 collapse">
@@ -940,7 +1337,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1005,7 +1402,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1017,7 +1414,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">404</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">404</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1035,9 +1432,9 @@ parameters:
 
 </li>
 <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-3ca37c31095c5efe4ea018972495b0e0" aria-expanded="false" aria-controls="POST-3ca37c31095c5efe4ea018972495b0e0">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-3ca37c31095c5efe4ea018972495b0e0" aria-expanded="false" aria-controls="POST/pet/{petId}">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-POST fs-5 me-2">POST</span>Updates a pet in the store with form data</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-POST">POST</span><span class="schwager-endpoint-description">Updates a pet in the store with form data<a class="schwager-anchor" href="#POST/pet/{petId}" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="POST-3ca37c31095c5efe4ea018972495b0e0 mt-2 collapse">
@@ -1072,7 +1469,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">405</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">405</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1127,9 +1524,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-930c62d07371cddd3e16f1630d415233" aria-expanded="false" aria-controls="POST-930c62d07371cddd3e16f1630d415233">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-930c62d07371cddd3e16f1630d415233" aria-expanded="false" aria-controls="POST/pet/{petId}/uploadImage">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-POST fs-5 me-2">POST</span>uploads an image</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-POST">POST</span><span class="schwager-endpoint-description">uploads an image<a class="schwager-anchor" href="#POST/pet/{petId}/uploadImage" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="POST-930c62d07371cddd3e16f1630d415233 mt-2 collapse">
@@ -1163,7 +1560,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1208,9 +1605,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-302472c97bf4679b7c0381f7d9c10fba" aria-expanded="false" aria-controls="GET-302472c97bf4679b7c0381f7d9c10fba">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-302472c97bf4679b7c0381f7d9c10fba" aria-expanded="false" aria-controls="GET/store/inventory">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-GET fs-5 me-2">GET</span>Returns pet inventories by status</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-GET">GET</span><span class="schwager-endpoint-description">Returns pet inventories by status<a class="schwager-anchor" href="#GET/store/inventory" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="GET-302472c97bf4679b7c0381f7d9c10fba mt-2 collapse">
@@ -1236,7 +1633,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1278,9 +1675,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-0928aea24dce35a74515f105d26d364e" aria-expanded="false" aria-controls="POST-0928aea24dce35a74515f105d26d364e">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-0928aea24dce35a74515f105d26d364e" aria-expanded="false" aria-controls="POST/store/order">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-POST fs-5 me-2">POST</span>Place an order for a pet</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-POST">POST</span><span class="schwager-endpoint-description">Place an order for a pet<a class="schwager-anchor" href="#POST/store/order" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="POST-0928aea24dce35a74515f105d26d364e mt-2 collapse">
@@ -1322,7 +1719,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1355,7 +1752,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1405,9 +1802,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".DELETE-07193ea49515f369a8ea07e74b20dedd" aria-expanded="false" aria-controls="DELETE-07193ea49515f369a8ea07e74b20dedd">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".DELETE-07193ea49515f369a8ea07e74b20dedd" aria-expanded="false" aria-controls="DELETE/store/order/{orderId}">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-DELETE fs-5 me-2">DELETE</span>Delete purchase order by ID</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-DELETE">DELETE</span><span class="schwager-endpoint-description">Delete purchase order by ID<a class="schwager-anchor" href="#DELETE/store/order/{orderId}" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="DELETE-07193ea49515f369a8ea07e74b20dedd mt-2 collapse">
@@ -1433,7 +1830,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1450,7 +1847,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">404</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">404</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1468,9 +1865,9 @@ parameters:
 
 </li>
 <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-98c435b729dd1cdce9a65aef564d6494" aria-expanded="false" aria-controls="GET-98c435b729dd1cdce9a65aef564d6494">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-98c435b729dd1cdce9a65aef564d6494" aria-expanded="false" aria-controls="GET/store/order/{orderId}">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-GET fs-5 me-2">GET</span>Find purchase order by ID</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-GET">GET</span><span class="schwager-endpoint-description">Find purchase order by ID<a class="schwager-anchor" href="#GET/store/order/{orderId}" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="GET-98c435b729dd1cdce9a65aef564d6494 mt-2 collapse">
@@ -1496,7 +1893,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1529,7 +1926,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1541,7 +1938,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">404</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">404</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1572,9 +1969,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-e04c74207b74d6b2db2bc5e9f65ed6ca" aria-expanded="false" aria-controls="POST-e04c74207b74d6b2db2bc5e9f65ed6ca">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-e04c74207b74d6b2db2bc5e9f65ed6ca" aria-expanded="false" aria-controls="POST/user">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-POST fs-5 me-2">POST</span>Create user</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-POST">POST</span><span class="schwager-endpoint-description">Create user<a class="schwager-anchor" href="#POST/user" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="POST-e04c74207b74d6b2db2bc5e9f65ed6ca mt-2 collapse">
@@ -1623,7 +2020,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">204</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">204</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1657,9 +2054,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-34f1f9594cead35ed7a7f8a430ced1d7" aria-expanded="false" aria-controls="POST-34f1f9594cead35ed7a7f8a430ced1d7">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-34f1f9594cead35ed7a7f8a430ced1d7" aria-expanded="false" aria-controls="POST/user/createWithArray">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-POST fs-5 me-2">POST</span>Creates lists of users with given input array</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-POST">POST</span><span class="schwager-endpoint-description">Creates lists of users with given input array<a class="schwager-anchor" href="#POST/user/createWithArray" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="POST-34f1f9594cead35ed7a7f8a430ced1d7 mt-2 collapse">
@@ -1716,7 +2113,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1752,9 +2149,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-4123864e4c9ee676c295b49dadc74d4a" aria-expanded="false" aria-controls="POST-4123864e4c9ee676c295b49dadc74d4a">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".POST-4123864e4c9ee676c295b49dadc74d4a" aria-expanded="false" aria-controls="POST/user/createWithList">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-POST fs-5 me-2">POST</span>Creates lists of users with given input array</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-POST">POST</span><span class="schwager-endpoint-description">Creates lists of users with given input array<a class="schwager-anchor" href="#POST/user/createWithList" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="POST-4123864e4c9ee676c295b49dadc74d4a mt-2 collapse">
@@ -1811,7 +2208,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1866,9 +2263,9 @@ parameters:
 <strong>Endpoints</strong>
 <ul class="list-group mb-4 mt-2">
     <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".DELETE-cc229e09dc5b248bd40a85046229a6ac" aria-expanded="false" aria-controls="DELETE-cc229e09dc5b248bd40a85046229a6ac">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".DELETE-cc229e09dc5b248bd40a85046229a6ac" aria-expanded="false" aria-controls="DELETE/user/{username}">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-DELETE fs-5 me-2">DELETE</span>Delete user</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-DELETE">DELETE</span><span class="schwager-endpoint-description">Delete user<a class="schwager-anchor" href="#DELETE/user/{username}" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="DELETE-cc229e09dc5b248bd40a85046229a6ac mt-2 collapse">
@@ -1894,7 +2291,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1911,7 +2308,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">404</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">404</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1929,9 +2326,9 @@ parameters:
 
 </li>
 <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-421915ae642a409329c7d3ca26456f45" aria-expanded="false" aria-controls="GET-421915ae642a409329c7d3ca26456f45">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".GET-421915ae642a409329c7d3ca26456f45" aria-expanded="false" aria-controls="GET/user/{username}">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-GET fs-5 me-2">GET</span>Get user by user name</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-GET">GET</span><span class="schwager-endpoint-description">Get user by user name<a class="schwager-anchor" href="#GET/user/{username}" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="GET-421915ae642a409329c7d3ca26456f45 mt-2 collapse">
@@ -1957,7 +2354,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">200</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">200</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -1997,7 +2394,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -2009,7 +2406,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">404</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">404</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -2027,9 +2424,9 @@ parameters:
 
 </li>
 <li class="list-group-item">
-    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".PUT-ae8356015e8de5fe8acfe6ed7f869539" aria-expanded="false" aria-controls="PUT-ae8356015e8de5fe8acfe6ed7f869539">
+    <div class="cursor-pointer sticky-method d-flex align-items-baseline mb-0 sticky-top bg-body z-1 pt-2 pb-2" data-bs-toggle="collapse" data-bs-target=".PUT-ae8356015e8de5fe8acfe6ed7f869539" aria-expanded="false" aria-controls="PUT/user/{username}">
         <div class="me-auto">
-            <h4 class="h4 mb-0"><span class="badge http-method method-PUT fs-5 me-2">PUT</span>Updated user</h4>
+            <h4 class="h4 mb-0 schwager-endpoint-heading"><span class="badge http-method method-PUT">PUT</span><span class="schwager-endpoint-description">Updated user<a class="schwager-anchor" href="#PUT/user/{username}" aria-label="Link to this endpoint">#</a></span></h4>
         </div>
     </div>
     <dl class="PUT-ae8356015e8de5fe8acfe6ed7f869539 mt-2 collapse">
@@ -2055,7 +2452,7 @@ parameters:
     <dd>
         <ul class="list-group mb-2 mt-2">
             <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">400</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">400</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -2072,7 +2469,7 @@ parameters:
 
 </li>
 <li class="list-group-item bg-body-tertiary py-3">
-    <div class="badge fs-6 mb-3 px-3 py-2 text-body bg-body border border-secondary-subtle">404</div>
+    <div class="badge fs-6 mb-3 px-2 py-2 text-body bg-body border border-secondary-subtle">404</div>
 
     <dl class="row mb-0">
     <dt class="col-sm-2" title="Context">Context</dt>
@@ -2445,5 +2842,603 @@ begin:"\\b[0-9]{4}(-[0-9][0-9]){0,2}([Tt \\t][0-9][0-9]?(:[0-9][0-9]){2})?(\\.[0
 ;return r.pop(),r.push(i),l.contains=r,{name:"YAML",case_insensitive:!0,
 aliases:["yml"],contains:b}}})();hljs.registerLanguage("yaml",e)})();</script>
     <script>hljs.highlightAll();</script>
+    <script>(function () {
+    "use strict";
+
+    var storageKey = "schwagerSearchQuery";
+    var weights = { path: 4, method: 3, description: 1 };
+    var strings = {
+        placeholder: "Search endpoints",
+        heading: "Endpoints",
+        noResults: "No results for %s",
+        navigate: "Navigate",
+        select: "Select",
+        close: "Close",
+        clear: "Clear",
+    };
+    var icons = {
+        search: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg>',
+        clear: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>',
+        enter: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg>',
+    };
+    var docs = [];
+    var results = [];
+    var active = 0;
+    var query = "";
+    var root = null;
+    var input = null;
+    var list = null;
+    var clearButton = null;
+    var count = null;
+    var lastFocus = null;
+
+    function init() {
+        docs = buildDocs();
+        if (docs.length === 0) {
+            return;
+        }
+        render();
+        var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+        document.querySelectorAll("[data-content=schwager-search-shortcut]").forEach(function (kbd) {
+            kbd.textContent = isMac ? "⌘ K" : "Ctrl K";
+        });
+        // Bootstrap's collapse toggle listens on document in the capture phase,
+        // so anchor clicks are caught earlier, on window, to keep it from toggling
+        window.addEventListener("click", function (e) {
+            var anchor = e.target.closest ? e.target.closest(".schwager-anchor") : null;
+            var doc = anchor ? findByAnchor(anchor) : null;
+            if (!doc) {
+                return;
+            }
+            e.stopPropagation();
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                return;
+            }
+            e.preventDefault();
+            var wasOpen = doc.collapses.length > 0 && doc.collapses[0].classList.contains("show");
+            if (!isCurrentHash(doc.id)) {
+                history.pushState(null, "", "#" + doc.id);
+            }
+            reveal(doc, true, !wasOpen);
+        }, true);
+        document.addEventListener("click", function (e) {
+            if (e.target.closest("[data-action=schwager-search]")) {
+                e.preventDefault();
+                open();
+            }
+        });
+        document.addEventListener("keydown", function (e) {
+            var key = typeof e.key === "string" ? e.key : "";
+            var isShortcut = (e.ctrlKey || e.metaKey) && !e.altKey && key.toLowerCase() === "k";
+            if (isOpen()) {
+                if (isShortcut) {
+                    e.preventDefault();
+                    input.focus();
+                }
+                return;
+            }
+            var isSlash = key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey
+                && !e.target.closest("input, textarea, select, [contenteditable]");
+            if (isShortcut || isSlash) {
+                e.preventDefault();
+                open();
+            }
+        });
+        window.addEventListener("hashchange", function () {
+            reveal(findByHash(), false);
+        });
+        var revealInitial = function () {
+            reveal(findByHash(), false);
+        };
+        if (document.readyState === "complete") {
+            revealInitial();
+        } else {
+            window.addEventListener("load", revealInitial);
+        }
+    }
+
+    function buildDocs() {
+        var built = [];
+        document.querySelectorAll(".sticky-method[data-bs-toggle=collapse]").forEach(function (toggle) {
+            var item = toggle.closest("li");
+            var badge = toggle.querySelector(".http-method");
+            var heading = toggle.querySelector("h4");
+            var node = item ? item.parentElement : null;
+            while (node && node.tagName !== "H2") {
+                node = node.previousElementSibling;
+            }
+            if (!item || !badge || !heading || !node) {
+                return;
+            }
+            var method = badge.textContent.trim();
+            var anchor = heading.querySelector(".schwager-anchor");
+            var text = heading.querySelector(".schwager-endpoint-description") || heading;
+            var description = Array.prototype.filter.call(text.childNodes, function (child) {
+                return child !== anchor;
+            }).map(function (child) {
+                return child.textContent;
+            }).join("").trim();
+            if (description.indexOf(method) === 0) {
+                description = description.slice(method.length).trim();
+            }
+            var id = toggle.getAttribute("aria-controls") || "";
+            var collapses = [];
+            try {
+                collapses = Array.prototype.slice.call(
+                    document.querySelectorAll(toggle.getAttribute("data-bs-target"))
+                );
+            } catch (e) {}
+            if (id !== "" && collapses.length > 0 && !document.getElementById(id)) {
+                collapses[0].id = id;
+            }
+            var doc = {
+                id: id,
+                method: method,
+                path: node.textContent.trim(),
+                description: description,
+                item: item,
+                header: node,
+                toggle: toggle,
+                badge: badge,
+                anchor: anchor,
+                collapses: collapses,
+            };
+            if (id !== "" && collapses.length > 0) {
+                // Keep the URL in sync with the endpoint being opened/closed
+                collapses[0].addEventListener("show.bs.collapse", function () {
+                    if (!isCurrentHash(id)) {
+                        history.replaceState(null, "", "#" + id);
+                    }
+                });
+                collapses[0].addEventListener("hide.bs.collapse", function () {
+                    item.classList.remove("schwager-search-target");
+                    if (isCurrentHash(id)) {
+                        history.replaceState(null, "", window.location.pathname + window.location.search);
+                    }
+                });
+            }
+            built.push(doc);
+        });
+        built.forEach(function (doc, index) {
+            doc.index = index;
+            doc.folded = {
+                path: fold(doc.path).str,
+                method: fold(doc.method).str,
+                description: fold(doc.description).str,
+            };
+            doc.words = {
+                path: words(doc.folded.path),
+                method: words(doc.folded.method),
+                description: words(doc.folded.description),
+            };
+        });
+
+        return built;
+    }
+
+    function render() {
+        root = document.createElement("div");
+        root.className = "schwager-search";
+        root.hidden = true;
+        root.setAttribute("role", "dialog");
+        root.setAttribute("aria-modal", "true");
+        root.setAttribute("aria-label", strings.placeholder);
+        root.innerHTML = '<div class="schwager-search-backdrop" data-action="schwager-search-close"></div>'
+            + '<div class="schwager-search-panel">'
+            + '<div class="schwager-search-bar">'
+            + '<label class="schwager-search-bar-icon" for="schwager-search-input">' + icons.search + "</label>"
+            + '<input id="schwager-search-input" class="schwager-search-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-autocomplete="list" aria-controls="schwager-search-results" aria-expanded="true">'
+            + '<button type="button" class="schwager-search-clear" data-action="schwager-search-clear">' + icons.clear + "</button>"
+            + "</div>"
+            + '<div id="schwager-search-results" class="schwager-search-results" role="listbox"></div>'
+            + '<div class="schwager-search-footer">'
+            + "<span><kbd>↑</kbd><kbd>↓</kbd> " + escape(strings.navigate) + "</span>"
+            + "<span><kbd>↵</kbd> " + escape(strings.select) + "</span>"
+            + "<span><kbd>esc</kbd> " + escape(strings.close) + "</span>"
+            + '<span class="schwager-search-count"></span>'
+            + "</div>"
+            + "</div>";
+        input = root.querySelector(".schwager-search-input");
+        input.placeholder = strings.placeholder;
+        list = root.querySelector(".schwager-search-results");
+        clearButton = root.querySelector("[data-action=schwager-search-clear]");
+        count = root.querySelector(".schwager-search-count");
+        document.body.appendChild(root);
+        input.addEventListener("input", function () {
+            search(input.value);
+        });
+        input.addEventListener("keydown", onKeydown);
+        root.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                close();
+            } else if (e.key === "Tab") {
+                e.preventDefault();
+                input.focus();
+            }
+        });
+        root.addEventListener("click", function (e) {
+            if (e.target.closest("[data-action=schwager-search-close]")) {
+                close();
+                return;
+            }
+            if (e.target.closest("[data-action=schwager-search-clear]")) {
+                if (input.value === "") {
+                    close();
+                    return;
+                }
+                input.value = "";
+                search("");
+                input.focus();
+                return;
+            }
+            var result = e.target.closest(".schwager-search-result");
+            if (result && !(e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) {
+                e.preventDefault();
+                go(results[parseInt(result.dataset.index, 10)]);
+            }
+        });
+        list.addEventListener("mousemove", function (e) {
+            var result = e.target.closest(".schwager-search-result");
+            if (result) {
+                setActive(parseInt(result.dataset.index, 10), false);
+            }
+        });
+    }
+
+    function isOpen() {
+        return root !== null && !root.hidden;
+    }
+
+    function open() {
+        if (!root || isOpen()) {
+            return;
+        }
+        lastFocus = document.activeElement;
+        var stored = "";
+        try {
+            stored = sessionStorage.getItem(storageKey) || "";
+        } catch (e) {}
+        root.hidden = false;
+        document.documentElement.classList.add("schwager-search-open");
+        input.value = stored;
+        search(stored);
+        input.focus();
+        input.select();
+    }
+
+    function close() {
+        if (!isOpen()) {
+            return;
+        }
+        root.hidden = true;
+        document.documentElement.classList.remove("schwager-search-open");
+        if (lastFocus && document.contains(lastFocus)) {
+            lastFocus.focus({ preventScroll: true });
+        }
+    }
+
+    function onKeydown(e) {
+        switch (e.key) {
+            case "ArrowDown":
+            case "ArrowUp":
+                e.preventDefault();
+                if (results.length > 0) {
+                    var step = e.key === "ArrowDown" ? 1 : -1;
+                    setActive((active + step + results.length) % results.length, true);
+                }
+                break;
+            case "Enter":
+                if (e.isComposing) {
+                    return;
+                }
+                e.preventDefault();
+                e.stopPropagation();
+                if (results[active]) {
+                    go(results[active]);
+                }
+                break;
+        }
+    }
+
+    function go(doc) {
+        close();
+        if (doc.id !== "" && window.location.hash !== "#" + doc.id) {
+            history.replaceState(null, "", "#" + doc.id);
+        }
+        reveal(doc, true);
+    }
+
+    function isCurrentHash(id) {
+        try {
+            return decodeURIComponent(window.location.hash.slice(1)) === id;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function findByAnchor(anchor) {
+        for (var i = 0; i < docs.length; i++) {
+            if (docs[i].anchor === anchor) {
+                return docs[i];
+            }
+        }
+
+        return null;
+    }
+
+    function findByHash() {
+        var id = "";
+        try {
+            id = decodeURIComponent(window.location.hash.slice(1));
+        } catch (e) {
+            return null;
+        }
+        if (id === "") {
+            return null;
+        }
+        for (var i = 0; i < docs.length; i++) {
+            if (docs[i].id === id) {
+                return docs[i];
+            }
+        }
+
+        return null;
+    }
+
+    function reveal(doc, smooth, highlight) {
+        if (!doc) {
+            return;
+        }
+        doc.collapses.forEach(function (node) {
+            if (window.bootstrap && window.bootstrap.Collapse) {
+                window.bootstrap.Collapse.getOrCreateInstance(node, { toggle: false }).show();
+            } else {
+                node.classList.add("show");
+            }
+        });
+        doc.toggle.setAttribute("aria-expanded", "true");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var top = doc.item.getBoundingClientRect().top + window.scrollY - doc.header.offsetHeight - 8;
+        window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? "smooth" : "instant" });
+        if (highlight === false) {
+            return;
+        }
+        doc.item.style.setProperty("--schwager-search-target-bg", getComputedStyle(doc.badge).backgroundColor);
+        doc.item.classList.remove("schwager-search-target");
+        void doc.item.offsetWidth;
+        doc.item.classList.add("schwager-search-target");
+        setTimeout(function () {
+            doc.item.classList.remove("schwager-search-target");
+        }, 2500);
+    }
+
+    function search(value) {
+        query = value;
+        try {
+            sessionStorage.setItem(storageKey, value);
+        } catch (e) {}
+        var clearLabel = value === "" ? strings.close : strings.clear;
+        clearButton.title = clearLabel;
+        clearButton.setAttribute("aria-label", clearLabel);
+        var foldedQuery = fold(value.trim()).str;
+        var terms = words(foldedQuery);
+        if (terms.length === 0) {
+            results = docs.slice();
+        } else {
+            var scored = [];
+            docs.forEach(function (doc) {
+                var score = 0;
+                for (var i = 0; i < terms.length; i++) {
+                    var termScore = scoreTerm(doc, terms[i]);
+                    if (termScore === 0) {
+                        return;
+                    }
+                    score += termScore;
+                }
+                if (foldedQuery.length > 1 && doc.folded.path.indexOf(foldedQuery) !== -1) {
+                    score += weights.path;
+                }
+                scored.push({ doc: doc, score: score });
+            });
+            scored.sort(function (a, b) {
+                return b.score - a.score || a.doc.index - b.doc.index;
+            });
+            results = scored.map(function (result) {
+                return result.doc;
+            });
+        }
+        renderResults(terms);
+    }
+
+    function scoreTerm(doc, term) {
+        var best = 0;
+        var fuzzy = term.length >= 4 ? Math.min(2, Math.floor(term.length * 0.2)) : 0;
+        Object.keys(weights).forEach(function (field) {
+            var fieldWords = doc.words[field];
+            var match = 0;
+            for (var i = 0; i < fieldWords.length && match < 1; i++) {
+                var word = fieldWords[i];
+                if (word === term) {
+                    match = 1;
+                } else if (word.indexOf(term) === 0) {
+                    match = Math.max(match, 0.8);
+                } else if (fuzzy > 0 && Math.abs(word.length - term.length) <= fuzzy
+                    && distance(word, term, fuzzy) <= fuzzy) {
+                    match = Math.max(match, 0.2);
+                }
+            }
+            if (match === 0 && doc.folded[field].indexOf(term) !== -1) {
+                match = 0.5;
+            }
+            best = Math.max(best, match * weights[field]);
+        });
+
+        return best;
+    }
+
+    function distance(a, b, max) {
+        var before = [];
+        var previous = [];
+        for (var j = 0; j <= b.length; j++) {
+            previous[j] = j;
+        }
+        for (var i = 1; i <= a.length; i++) {
+            var current = [i];
+            var rowMin = i;
+            for (var k = 1; k <= b.length; k++) {
+                var cost = a[i - 1] === b[k - 1] ? 0 : 1;
+                current[k] = Math.min(previous[k] + 1, current[k - 1] + 1, previous[k - 1] + cost);
+                if (i > 1 && k > 1 && a[i - 1] === b[k - 2] && a[i - 2] === b[k - 1]) {
+                    current[k] = Math.min(current[k], before[k - 2] + 1);
+                }
+                rowMin = Math.min(rowMin, current[k]);
+            }
+            if (rowMin > max) {
+                return max + 1;
+            }
+            before = previous;
+            previous = current;
+        }
+
+        return previous[b.length];
+    }
+
+    function renderResults(terms) {
+        var html = "";
+        if (results.length === 0) {
+            html = '<div class="schwager-search-empty">'
+                + escape(strings.noResults).replace("%s", "<b>" + escape(query.trim()) + "</b>")
+                + "</div>";
+        } else if (terms.length === 0) {
+            html += '<div class="schwager-search-heading">' + escape(strings.heading) + "</div>";
+        }
+        results.forEach(function (doc, index) {
+            html += '<a class="schwager-search-result" id="schwager-search-result-' + index + '"'
+                + ' href="#' + escape(doc.id) + '" data-index="' + index + '" role="option" tabindex="-1">'
+                + '<span class="badge http-method method-' + escape(doc.method) + '">'
+                + highlight(doc.method, terms) + "</span>"
+                + '<span class="schwager-search-result-body">'
+                + '<span class="schwager-search-result-path">' + highlight(doc.path, terms) + "</span>"
+                + (doc.description === "" ? "" : '<span class="schwager-search-result-text">'
+                    + highlight(doc.description, terms) + "</span>")
+                + "</span>"
+                + '<span class="schwager-search-result-enter">' + icons.enter + "</span>"
+                + "</a>";
+        });
+        list.innerHTML = html;
+        list.scrollTop = 0;
+        count.textContent = results.length + " / " + docs.length;
+        setActive(0, false);
+    }
+
+    function setActive(index, scroll) {
+        active = index;
+        var activeNode = null;
+        list.querySelectorAll(".schwager-search-result").forEach(function (node) {
+            var isActive = parseInt(node.dataset.index, 10) === index;
+            node.classList.toggle("--active", isActive);
+            node.setAttribute("aria-selected", isActive ? "true" : "false");
+            if (isActive) {
+                activeNode = node;
+            }
+        });
+        if (activeNode) {
+            input.setAttribute("aria-activedescendant", activeNode.id);
+            if (scroll) {
+                activeNode.scrollIntoView({ block: "nearest" });
+            }
+        } else {
+            input.removeAttribute("aria-activedescendant");
+        }
+    }
+
+    function highlight(text, terms) {
+        var html = "";
+        var cursor = 0;
+        ranges(text, terms).forEach(function (range) {
+            html += escape(text.slice(cursor, range[0]))
+                + "<mark>" + escape(text.slice(range[0], range[1])) + "</mark>";
+            cursor = range[1];
+        });
+
+        return html + escape(text.slice(cursor));
+    }
+
+    function ranges(text, terms) {
+        if (terms.length === 0 || text === "") {
+            return [];
+        }
+        var folded = fold(text);
+        var found = [];
+        terms.forEach(function (term) {
+            var from = 0;
+            var at;
+            while ((at = folded.str.indexOf(term, from)) !== -1) {
+                found.push([folded.starts[at], folded.ends[at + term.length - 1]]);
+                from = at + term.length;
+            }
+        });
+        found.sort(function (a, b) {
+            return a[0] - b[0] || b[1] - a[1];
+        });
+        var merged = [];
+        found.forEach(function (range) {
+            var last = merged[merged.length - 1];
+            if (last && range[0] <= last[1]) {
+                last[1] = Math.max(last[1], range[1]);
+            } else {
+                merged.push(range.slice());
+            }
+        });
+
+        return merged;
+    }
+
+    /**
+     * Case and diacritic insensitive form of `text`, mapping each folded
+     * char to the start and end of the original char it comes from.
+     */
+    function fold(text) {
+        var str = "";
+        var starts = [];
+        var ends = [];
+        var index = 0;
+        for (var char of text) {
+            var folded = char.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            for (var i = 0; i < folded.length; i++) {
+                starts.push(index);
+                ends.push(index + char.length);
+            }
+            str += folded;
+            index += char.length;
+        }
+
+        return { str: str, starts: starts, ends: ends };
+    }
+
+    function words(folded) {
+        return folded.split(/[^\p{L}\p{N}\p{M}]+/u).filter(function (word) {
+            return word !== "";
+        });
+    }
+
+    function escape(text) {
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();
+</script>
 </body>
 </html>
