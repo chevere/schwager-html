@@ -183,6 +183,10 @@ code.type {
 .row dt {
     font-weight: 500;
 }
+.row > dd:last-child,
+.row > dd:last-child > pre:last-child {
+    margin-bottom: 0;
+}
 
 pre code {
     border-radius: var(--bs-list-group-border-radius);
