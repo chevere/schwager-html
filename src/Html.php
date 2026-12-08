@@ -69,7 +69,7 @@ final class Html implements Stringable
                     $v === '' => false,
                     $k === 'required' && $v === true => false,
                     // $k === 'regex' && $v === '^.*$' => false,
-                    $k === 'body' && $v === [
+                    in_array($k, ['body', 'files'], true) && $v === [
                         'type' => 'array#map',
                     ] => false,
                     default => true,
@@ -247,6 +247,16 @@ final class Html implements Stringable
                 'Body',
                 <<<HTML
                 <pre><code class="language-yaml">{$body}</code></pre>
+                HTML
+            );
+        }
+        $files = $request['files'] ?? '';
+        if ($files !== '') {
+            $files = Yaml::dump($files, 20, 2);
+            $replace[2] .= $this->description(
+                'Files',
+                <<<HTML
+                <pre><code class="language-yaml">{$files}</code></pre>
                 HTML
             );
         }
