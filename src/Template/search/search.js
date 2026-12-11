@@ -54,8 +54,9 @@
             var wasOpen = doc.collapses.length > 0 && doc.collapses[0].classList.contains("show");
             if (!isCurrentHash(doc.id)) {
                 history.pushState(null, "", "#" + doc.id);
+                syncScrollRestoration();
             }
-            reveal(doc, true, !wasOpen);
+            reveal(doc, false, !wasOpen);
         }, true);
         document.addEventListener("click", function (e) {
             if (e.target.closest("[data-action=schwager-search]")) {
@@ -80,9 +81,16 @@
                 open();
             }
         });
-        window.addEventListener("hashchange", function () {
+        var revealHash = function () {
+            syncScrollRestoration();
             reveal(findByHash(), false);
+        };
+        window.addEventListener("hashchange", revealHash);
+        // Re-entering the same URL fires popstate only (no hashchange); the native jump comes after it
+        window.addEventListener("popstate", function () {
+            setTimeout(revealHash, 0);
         });
+        syncScrollRestoration();
         var revealInitial = function () {
             reveal(findByHash(), false);
         };
@@ -144,12 +152,14 @@
                 collapses[0].addEventListener("show.bs.collapse", function () {
                     if (!isCurrentHash(id)) {
                         history.replaceState(null, "", "#" + id);
+                        syncScrollRestoration();
                     }
                 });
                 collapses[0].addEventListener("hide.bs.collapse", function () {
                     item.classList.remove("schwager-search-target");
                     if (isCurrentHash(id)) {
                         history.replaceState(null, "", window.location.pathname + window.location.search);
+                        syncScrollRestoration();
                     }
                 });
             }
@@ -302,8 +312,16 @@
         close();
         if (doc.id !== "" && window.location.hash !== "#" + doc.id) {
             history.replaceState(null, "", "#" + doc.id);
+            syncScrollRestoration();
         }
         reveal(doc, true);
+    }
+
+    // On reload the browser restores the old scroll position after load, overriding the reveal
+    function syncScrollRestoration() {
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = findByHash() ? "manual" : "auto";
+        }
     }
 
     function isCurrentHash(id) {
@@ -356,7 +374,18 @@
         });
         doc.toggle.setAttribute("aria-expanded", "true");
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var top = doc.item.getBoundingClientRect().top + window.scrollY - doc.header.offsetHeight - 8;
+        // Land where the method bar becomes stuck: its natural top minus its sticky offset
+        var itemStyle = getComputedStyle(doc.item);
+        var top = doc.item.getBoundingClientRect().top + window.scrollY
+            + (parseFloat(itemStyle.borderTopWidth) || 0)
+            + (parseFloat(itemStyle.paddingTop) || 0)
+            - (parseFloat(getComputedStyle(doc.toggle).top) || 0);
+        // The browser may also jump natively to the #fragment target after load (or on reload),
+        // so make that jump land on the same spot
+        var target = doc.id !== "" ? document.getElementById(doc.id) : null;
+        if (target) {
+            target.style.scrollMarginTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - top) + "px";
+        }
         window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? "smooth" : "instant" });
         if (highlight === false) {
             return;
