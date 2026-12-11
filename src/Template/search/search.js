@@ -31,6 +31,7 @@
     function init() {
         docs = buildDocs();
         if (docs.length === 0) {
+            document.documentElement.classList.remove("schwager-pending");
             return;
         }
         render();
@@ -91,13 +92,19 @@
             setTimeout(revealHash, 0);
         });
         syncScrollRestoration();
-        var revealInitial = function () {
-            reveal(findByHash(), false);
-        };
-        if (document.readyState === "complete") {
-            revealInitial();
-        } else {
-            window.addEventListener("load", revealInitial);
+        // Stylesheets are applied by now: reveal before first paint instead of waiting for load
+        var initial = findByHash();
+        reveal(initial, false);
+        document.documentElement.classList.add("schwager-ready");
+        document.documentElement.classList.remove("schwager-pending");
+        if (initial && document.readyState !== "complete") {
+            var landed = window.scrollY;
+            window.addEventListener("load", function () {
+                // Correct only if late layout moved things and the user hasn't scrolled away
+                if (window.scrollY === landed && findByHash() === initial) {
+                    reveal(initial, false, false);
+                }
+            });
         }
     }
 
@@ -366,10 +373,11 @@
             return;
         }
         doc.collapses.forEach(function (node) {
+            // Open at once: Bootstrap's collapsing pass changes the height for a moment,
+            // so a scroll measured during it lands short (and may already be open via :target)
+            node.classList.add("show");
             if (window.bootstrap && window.bootstrap.Collapse) {
-                window.bootstrap.Collapse.getOrCreateInstance(node, { toggle: false }).show();
-            } else {
-                node.classList.add("show");
+                window.bootstrap.Collapse.getOrCreateInstance(node, { toggle: false });
             }
         });
         doc.toggle.setAttribute("aria-expanded", "true");

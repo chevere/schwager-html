@@ -2,267 +2,320 @@
 <!--
     _ ___    __                              __          _____      __                                  __
    (_)   |  / /  ___  ____ ___  ____  ____ _/ /____     / ___/_____/ /_ _      ______ _____ ____  _____/ /
-  / / /| | / /  / _ \/ __ `__ \/ __ \/ __ `/ __/ _ \    \__ \/ ___/ __ \ | /| / / __ `/ __ `/ _ \/ ___/ / 
- / / ___ |/ /  /  __/ / / / / / /_/ / /_/ / /_/  __/   ___/ / /__/ / / / |/ |/ / /_/ / /_/ /  __/ /  /_/  
-/_/_/  |_/_/   \___/_/ /_/ /_/ .___/\__,_/\__/\___/   /____/\___/_/ /_/|__/|__/\__,_/\__, /\___/_/  (_)   
-                            /_/                                                     /____/                
+  / / /| | / /  / _ \/ __ `__ \/ __ \/ __ `/ __/ _ \    \__ \/ ___/ __ \ | /| / / __ `/ __ `/ _ \/ ___/ /
+ / / ___ |/ /  /  __/ / / / / / /_/ / /_/ / /_/  __/   ___/ / /__/ / / / |/ |/ / /_/ / /_/ /  __/ /  /_/
+/_/_/  |_/_/   \___/_/ /_/ /_/ .___/\__,_/\__/\___/   /____/\___/_/ /_/|__/|__/\__,_/\__, /\___/_/  (_)
+                            /_/                                                     /____/
 -->
 <html lang="en" data-bs-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="./bootstrap/bootstrap.min.css">
-<title>%name%</title>
-<style media="all">
-:root
-{
-    --bs-code-color: var(--bs-body-color);
-    --bg-GET: var(--bs-primary-bg-subtle);
-    --text-GET: var(--bs-primary-text-emphasis);
-    --border-GET: var(--bs-primary-border-subtle);
-    --bg-DELETE: var(--bs-danger-bg-subtle);
-    --text-DELETE: var(--bs-danger-text-emphasis);
-    --border-DELETE: var(--bs-danger-border-subtle);
-    --bg-POST: var(--bs-success-bg-subtle);
-    --text-POST: var(--bs-success-text-emphasis);
-    --border-POST: var(--bs-success-border-subtle);
-    --bg-PATCH: var(--bs-warning-bg-subtle);
-    --text-PATCH: var(--bs-warning-text-emphasis);
-    --border-PATCH: var(--bs-warning-border-subtle);
-    --bg-OPTIONS: var(--bs-secondary-bg-subtle);
-    --text-OPTIONS: var(--bs-secondary-text-emphasis);
-    --border-OPTIONS: var(--bs-secondary-border-subtle);
-}
-/* Bootstrap has no subtle tokens for orange/indigo: these follow its tint/shade scale */
-:root,
-[data-bs-theme=light] {
-    --bg-PUT: #ffe5d0;
-    --text-PUT: #653208;
-    --border-PUT: #fecba1;
-    --bg-HEAD: #e0cffc;
-    --text-HEAD: #290661;
-    --border-HEAD: #c29ffa;
-}
-[data-bs-theme=dark] {
-    --bg-PUT: #331904;
-    --text-PUT: #feb272;
-    --border-PUT: #984c0c;
-    --bg-HEAD: #140330;
-    --text-HEAD: #a370f7;
-    --border-HEAD: #3d0a91;
-}
-/* Bootstrap reboot animates anchor jumps; jump straight to the endpoint instead */
-:root {
-    scroll-behavior: auto;
-}
-.cursor-pointer {
-    cursor: pointer;
-}
-.collapsing {
-    transition: none;
-}
-/* .collapsing clips (overflow: hidden) child margins; contain them once shown too, or the box jumps when it settles */
-.collapse.show {
-    display: flow-root;
-}
-/* Every list box pads the same on X and Y */
-.list-group {
-    --bs-list-group-item-padding-y: var(--bs-list-group-item-padding-x);
-}
-/* The method bar owns the vertical padding; Request and Response pad their own end */
-.schwager-endpoint {
-    padding-top: 0;
-    padding-bottom: 0;
-}
-.schwager-endpoint > .collapse {
-    padding-bottom: var(--bs-list-group-item-padding-y);
-}
-code.type {
-    color: #f47c13;
-}
-.http-method {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: 6.5em; /* fits CONNECT, the longest method name */
-    border-style: solid;
-    border-width: 1px;
-    font-weight: 600;
-    font-size: 1rem;
-    white-space: nowrap;
-}
-.schwager-endpoint-heading {
-    display: flex;
-    align-items: center;
-    gap: var(--bs-list-group-item-padding-x);
-}
-.schwager-endpoint-heading .http-method {
-    flex: 0 0 auto;
-    font-size: 0.875rem;
-}
-.http-method.method-DELETE {
-    background: var(--bg-DELETE);
-    border-color: var(--border-DELETE);
-    color: var(--text-DELETE);
-}
-.http-method.method-GET {
-    background: var(--bg-GET);
-    border-color: var(--border-GET);
-    color: var(--text-GET);
-}
-.http-method.method-HEAD {
-    background: var(--bg-HEAD);
-    border-color: var(--border-HEAD);
-    color: var(--text-HEAD);
-}
-.http-method.method-POST {
-    background: var(--bg-POST);
-    border-color: var(--border-POST);
-    color: var(--text-POST);
-}
-.http-method.method-PATCH {
-    background: var(--bg-PATCH);
-    border-color: var(--border-PATCH);
-    color: var(--text-PATCH);
-}
-.http-method.method-PUT {
-    background: var(--bg-PUT);
-    border-color: var(--border-PUT);
-    color: var(--text-PUT);
-}
-.http-method.method-OPTIONS,
-.http-method.method-CONNECT,
-.http-method.method-TRACE {
-    background: var(--bg-OPTIONS);
-    border-color: var(--border-OPTIONS);
-    color: var(--text-OPTIONS);
-}
-.badge-key {
-    background-color: var(--bs-secondary-bg-subtle)!important;
-    color: var(--bs-secondary-text-emphasis)!important;
-    border-color: var(--bs-secondary-border-subtle)!important;
-    font-weight: 600!important;
-}
-.sticky-method {
-    top: calc(3.33rem + 0.9vw);
-    padding-top: var(--bs-list-group-item-padding-y);
-    padding-bottom: var(--bs-list-group-item-padding-y);
-}
-@media (min-width: 1200px) {
-    .sticky-method {
-        top: 4rem;
-    }
-}
-.schwager-spec-link {
-    display: inline-flex;
-    align-items: center;
-    gap: .375rem;
-    padding: .125rem .5rem;
-    font-size: .875rem;
-    color: var(--bs-secondary-color);
-    background: var(--bs-tertiary-bg);
-    border: 1px solid var(--bs-border-color);
-    border-radius: 8px;
-    text-decoration: none;
-    white-space: nowrap;
-}
-.schwager-spec-link:hover,
-.schwager-spec-link:focus-visible {
-    color: var(--bs-link-hover-color);
-    border-color: currentColor;
-}
-.schwager-anchor {
-    margin-left: .5rem;
-    color: var(--bs-secondary-color);
-    text-decoration: none;
-    opacity: 0;
-    transition: opacity .15s ease-in-out;
-}
-.schwager-anchor:hover {
-    color: var(--bs-link-hover-color);
-}
-.sticky-method:hover .schwager-anchor,
-.schwager-anchor:focus-visible {
-    opacity: 1;
-}
-@media (hover: none) {
-    .schwager-anchor {
-        opacity: .5;
-    }
-}
-@media print {
-    .schwager-anchor {
-        display: none;
-    }
-}
-.row .fw-normal {
-    text-overflow: ellipsis;
-    overflow: auto;
-}
-.row.m-0.p-0 {
-    font-size: 1em;
-}
-.row.m-0.p-0 .col-sm-2 {
-    font-weight: normal;
-    text-align: left;
-    overflow: auto;
-    text-overflow: ellipsis;
-}
-.row dt {
-    font-weight: 500;
-}
-.row > dd:last-child,
-.row > dd > pre:last-child {
-    margin-bottom: 0;
-}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="./cssscript/bootstrap-auto-dark-mode.js"></script>
+    <script>
+      /* Endpoint #fragment: keep the page hidden until search.js reveals it at the endpoint, so it never paints at the top first */
+      if (/^#[A-Z]+\//.test(location.hash)) {
+        document.documentElement.classList.add("schwager-pending");
+        setTimeout(function () {
+          document.documentElement.classList.remove("schwager-pending");
+        }, 3000);
+      }
+    </script>
+    <link rel="stylesheet" href="./bootstrap/bootstrap.min.css" />
+    <title>%name%</title>
+    <style media="all">
+      :root {
+        --bs-code-color: var(--bs-body-color);
+        --bg-GET: var(--bs-primary-bg-subtle);
+        --text-GET: var(--bs-primary-text-emphasis);
+        --border-GET: var(--bs-primary-border-subtle);
+        --bg-DELETE: var(--bs-danger-bg-subtle);
+        --text-DELETE: var(--bs-danger-text-emphasis);
+        --border-DELETE: var(--bs-danger-border-subtle);
+        --bg-POST: var(--bs-success-bg-subtle);
+        --text-POST: var(--bs-success-text-emphasis);
+        --border-POST: var(--bs-success-border-subtle);
+        --bg-PATCH: var(--bs-warning-bg-subtle);
+        --text-PATCH: var(--bs-warning-text-emphasis);
+        --border-PATCH: var(--bs-warning-border-subtle);
+        --bg-OPTIONS: var(--bs-secondary-bg-subtle);
+        --text-OPTIONS: var(--bs-secondary-text-emphasis);
+        --border-OPTIONS: var(--bs-secondary-border-subtle);
+      }
+      /* Bootstrap has no subtle tokens for orange/indigo: these follow its tint/shade scale */
+      :root,
+      [data-bs-theme="light"] {
+        --bg-PUT: #ffe5d0;
+        --text-PUT: #653208;
+        --border-PUT: #fecba1;
+        --bg-HEAD: #e0cffc;
+        --text-HEAD: #290661;
+        --border-HEAD: #c29ffa;
+      }
+      [data-bs-theme="dark"] {
+        --bg-PUT: #331904;
+        --text-PUT: #feb272;
+        --border-PUT: #984c0c;
+        --bg-HEAD: #140330;
+        --text-HEAD: #a370f7;
+        --border-HEAD: #3d0a91;
+      }
+      /* Bootstrap reboot animates anchor jumps; jump straight to the endpoint instead */
+      :root {
+        scroll-behavior: auto;
+      }
+      .cursor-pointer {
+        cursor: pointer;
+      }
+      .collapsing {
+        transition: none;
+      }
+      /* .collapsing clips (overflow: hidden) child margins; contain them once shown too, or the box jumps when it settles */
+      .collapse.show {
+        display: flow-root;
+      }
+      /* Every list box pads the same on X and Y */
+      .list-group {
+        --bs-list-group-item-padding-y: var(--bs-list-group-item-padding-x);
+      }
+      /* The method bar owns the vertical padding; Request and Response pad their own end */
+      .schwager-endpoint {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      .schwager-endpoint > .collapse {
+        padding-bottom: var(--bs-list-group-item-padding-y);
+      }
+      code.type {
+        color: #f47c13;
+      }
+      .http-method {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 6.5em; /* fits CONNECT, the longest method name */
+        border-style: solid;
+        border-width: 1px;
+        font-weight: 600;
+        font-size: 1rem;
+        white-space: nowrap;
+      }
+      .schwager-endpoint-heading {
+        display: flex;
+        align-items: center;
+        gap: var(--bs-list-group-item-padding-x);
+      }
+      .schwager-endpoint-heading .http-method {
+        flex: 0 0 auto;
+        font-size: 0.875rem;
+      }
+      .http-method.method-DELETE {
+        background: var(--bg-DELETE);
+        border-color: var(--border-DELETE);
+        color: var(--text-DELETE);
+      }
+      .http-method.method-GET {
+        background: var(--bg-GET);
+        border-color: var(--border-GET);
+        color: var(--text-GET);
+      }
+      .http-method.method-HEAD {
+        background: var(--bg-HEAD);
+        border-color: var(--border-HEAD);
+        color: var(--text-HEAD);
+      }
+      .http-method.method-POST {
+        background: var(--bg-POST);
+        border-color: var(--border-POST);
+        color: var(--text-POST);
+      }
+      .http-method.method-PATCH {
+        background: var(--bg-PATCH);
+        border-color: var(--border-PATCH);
+        color: var(--text-PATCH);
+      }
+      .http-method.method-PUT {
+        background: var(--bg-PUT);
+        border-color: var(--border-PUT);
+        color: var(--text-PUT);
+      }
+      .http-method.method-OPTIONS,
+      .http-method.method-CONNECT,
+      .http-method.method-TRACE {
+        background: var(--bg-OPTIONS);
+        border-color: var(--border-OPTIONS);
+        color: var(--text-OPTIONS);
+      }
+      .badge-key {
+        background-color: var(--bs-secondary-bg-subtle) !important;
+        color: var(--bs-secondary-text-emphasis) !important;
+        border-color: var(--bs-secondary-border-subtle) !important;
+        font-weight: 600 !important;
+      }
+      :root {
+        --schwager-sticky-method-top: calc(3.33rem + 0.9vw);
+      }
+      @media (min-width: 1200px) {
+        :root {
+          --schwager-sticky-method-top: 4rem;
+        }
+      }
+      /* #fragment loads: the browser expands and scrolls to the endpoint while parsing, before any script runs */
+      .schwager-endpoint {
+        scroll-margin-top: var(--schwager-sticky-method-top);
+      }
+      html:not(.schwager-ready) .schwager-endpoint:target > .collapse {
+        display: flow-root;
+      }
+      html.schwager-pending body {
+        visibility: hidden;
+      }
+      /* highlight.js pads code blocks when it runs; pad them up front so the page doesn't shift */
+      pre code {
+        display: block;
+        overflow-x: auto;
+        padding: 1em;
+      }
+      .sticky-method {
+        top: var(--schwager-sticky-method-top);
+        padding-top: var(--bs-list-group-item-padding-y);
+        padding-bottom: var(--bs-list-group-item-padding-y);
+      }
+      .schwager-spec-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.125rem 0.5rem;
+        font-size: 0.875rem;
+        color: var(--bs-secondary-color);
+        background: var(--bs-tertiary-bg);
+        border: 1px solid var(--bs-border-color);
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .schwager-spec-link:hover,
+      .schwager-spec-link:focus-visible {
+        color: var(--bs-link-hover-color);
+        border-color: currentColor;
+      }
+      .schwager-anchor {
+        margin-left: 0.5rem;
+        color: var(--bs-secondary-color);
+        text-decoration: none;
+        opacity: 0;
+        transition: opacity 0.15s ease-in-out;
+      }
+      .schwager-anchor:hover {
+        color: var(--bs-link-hover-color);
+      }
+      .sticky-method:hover .schwager-anchor,
+      .schwager-anchor:focus-visible {
+        opacity: 1;
+      }
+      @media (hover: none) {
+        .schwager-anchor {
+          opacity: 0.5;
+        }
+      }
+      @media print {
+        .schwager-anchor {
+          display: none;
+        }
+      }
+      .row .fw-normal {
+        text-overflow: ellipsis;
+        overflow: auto;
+      }
+      .row.m-0.p-0 {
+        font-size: 1em;
+      }
+      .row.m-0.p-0 .col-sm-2 {
+        font-weight: normal;
+        text-align: left;
+        overflow: auto;
+        text-overflow: ellipsis;
+      }
+      .row dt {
+        font-weight: 500;
+      }
+      .row > dd:last-child,
+      .row > dd > pre:last-child {
+        margin-bottom: 0;
+      }
 
-pre code {
-    border-radius: var(--bs-list-group-border-radius);
-}
-</style>
-<style media="print">
-.sticky-top {
-    position: static !important;
-}
-.collapse {
-    display: block !important;
-}
-</style>
-<link rel="stylesheet" href="./highlight/atlas.min.css">
-<link rel="stylesheet" href="./search/search.css">
-</head>
-<body class="container-xxl">
+      pre code {
+        border-radius: var(--bs-list-group-border-radius);
+      }
+    </style>
+    <style media="print">
+      .sticky-top {
+        position: static !important;
+      }
+      .collapse {
+        display: block !important;
+      }
+    </style>
+    <link rel="stylesheet" href="./highlight/atlas.min.css" />
+    <link rel="stylesheet" href="./search/search.css" />
+  </head>
+  <body class="container-xxl">
     <div class="schwager-search-dock">
-        <button type="button" class="schwager-search-button" data-action="schwager-search" title="Search endpoints" aria-label="Search endpoints" aria-keyshortcuts="Control+K Meta+K">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg>
-            <span class="d-none d-sm-inline">Search</span>
-            <kbd class="d-none d-sm-inline-block" data-content="schwager-search-shortcut">Ctrl K</kbd>
-        </button>
+      <button
+        type="button"
+        class="schwager-search-button"
+        data-action="schwager-search"
+        title="Search endpoints"
+        aria-label="Search endpoints"
+        aria-keyshortcuts="Control+K Meta+K"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"
+          />
+        </svg>
+        <span class="d-none d-sm-inline">Search</span>
+        <kbd
+          class="d-none d-sm-inline-block"
+          data-content="schwager-search-shortcut"
+          >Ctrl K</kbd
+        >
+      </button>
     </div>
     <header class="mt-4 mb-4">
-        <div class="d-flex align-items-baseline">
-            <div>
-                <h1 class="mb-0">%name%</h1>
-            </div>
-            <div>
-                <span class="ms-2 text-muted fs-4">%version%</span>
-            </div>
+      <div class="d-flex align-items-baseline">
+        <div>
+          <h1 class="mb-0">%name%</h1>
         </div>
-        %spec-link.html%
+        <div>
+          <span class="ms-2 text-muted fs-4">%version%</span>
+        </div>
+      </div>
+      %spec-link.html%
     </header>
-    %authorization.html%
-    %servers.html%
-    %paths.html%
+    %authorization.html% %servers.html% %paths.html%
     <footer>
-        <p>
-            <small>Generated by <a href="https://github.com/chevere/schwager-html" target="_top">Schwager HTML</a></small>
-        </p>
+      <p>
+        <small
+          >Generated by
+          <a href="https://github.com/chevere/schwager-html" target="_top"
+            >Schwager HTML</a
+          ></small
+        >
+      </p>
     </footer>
     <script src="./bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="./cssscript/bootstrap-auto-dark-mode.js"></script>
     <script src="./highlight/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
+    <script>
+      hljs.highlightAll();
+    </script>
     <script src="./search/search.js"></script>
-</body>
+  </body>
 </html>
