@@ -471,6 +471,12 @@ final class Html implements Stringable
         };
     }
 
+    // Inlined assets have no map file next to them: drop the reference so devtools don't request it
+    private function stripSourceMap(string $contents): string
+    {
+        return (string) preg_replace('~\n?/[/*]# sourceMappingURL=\S+(?: \*/)?\s*$~', '', $contents);
+    }
+
     private function replaceStyles(): void
     {
         preg_match_all(
@@ -481,6 +487,7 @@ final class Html implements Stringable
         foreach ($files[0] as $pos => $match) {
             $file = self::TEMPLATE_DIR . $files[2][$pos];
             $contents = file_get_contents($file);
+            $contents = $this->stripSourceMap((string) $contents);
             $replace = '<style media="all">' . $contents . '</style>';
             $this->replace($match, $replace);
         }
@@ -492,6 +499,7 @@ final class Html implements Stringable
         foreach ($files[0] as $pos => $match) {
             $file = self::TEMPLATE_DIR . $files[2][$pos];
             $contents = file_get_contents($file);
+            $contents = $this->stripSourceMap((string) $contents);
             /** @var string $replace */
             $replace = str_replace(' ' . $files[1][$pos], '', $match);
             $replace = str_replace(
