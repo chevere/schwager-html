@@ -298,7 +298,13 @@ pre code {
 }
 body > h2.sticky-top {
     padding-inline-end: calc(var(--schwager-search-button-size) + 1rem);
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+body > h2.sticky-top::-webkit-scrollbar {
+    display: none;
 }
 .schwager-search-button {
     display: inline-flex;
@@ -636,7 +642,7 @@ html.schwager-search-open {
     <dt>Name</dt>
     <dd>/login</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/login</dd>
+    <dd><code>/login</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -713,7 +719,7 @@ regex: '^.*$'
     <dt>Name</dt>
     <dd>/logout</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/logout</dd>
+    <dd><code>/logout</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -772,7 +778,7 @@ regex: '^.*$'
     <dt>Name</dt>
     <dd>/pet</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/pet</dd>
+    <dd><code>/pet</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -1001,7 +1007,7 @@ parameters:
     <dt>Name</dt>
     <dd>/pet/findByStatus</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/pet/findByStatus</dd>
+    <dd><code>/pet/findByStatus</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -1140,7 +1146,7 @@ parameters:
     <dt>Name</dt>
     <dd>/pet/findByTags</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/pet/findByTags</dd>
+    <dd><code>/pet/findByTags</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -1280,7 +1286,7 @@ parameters:
     <dt>Name</dt>
     <dd>/pet/{petId}</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">^(?|/pet/([^/]+))$</dd>
+    <dd><code>^(?|/pet/([^/]+))$</code></dd>
     <dt>Variables</dt>
 <dd>
     <ul class="list-group mb-2 mt-2">
@@ -1561,7 +1567,7 @@ parameters:
     <dt>Name</dt>
     <dd>/pet/{petId}/uploadImage</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">^(?|/pet/([^/]+)/uploadImage)$</dd>
+    <dd><code>^(?|/pet/([^/]+)/uploadImage)$</code></dd>
     <dt>Variables</dt>
 <dd>
     <ul class="list-group mb-2 mt-2">
@@ -1661,7 +1667,7 @@ parameters:
     <dt>Name</dt>
     <dd>/store/inventory</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/store/inventory</dd>
+    <dd><code>/store/inventory</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -1731,7 +1737,7 @@ parameters:
     <dt>Name</dt>
     <dd>/store/order</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/store/order</dd>
+    <dd><code>/store/order</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -1839,7 +1845,7 @@ parameters:
     <dt>Name</dt>
     <dd>/store/order/{orderId}</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">^(?|/store/order/([^/]+))$</dd>
+    <dd><code>^(?|/store/order/([^/]+))$</code></dd>
     <dt>Variables</dt>
 <dd>
     <ul class="list-group mb-2 mt-2">
@@ -2022,7 +2028,7 @@ parameters:
     <dt>Name</dt>
     <dd>/user</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/user</dd>
+    <dd><code>/user</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -2104,7 +2110,7 @@ parameters:
     <dt>Name</dt>
     <dd>/user/createWithArray</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/user/createWithArray</dd>
+    <dd><code>/user/createWithArray</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -2196,7 +2202,7 @@ parameters:
     <dt>Name</dt>
     <dd>/user/createWithList</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">/user/createWithList</dd>
+    <dd><code>/user/createWithList</code></dd>
     
 </dl>
 <strong>Endpoints</strong>
@@ -2288,7 +2294,7 @@ parameters:
     <dt>Name</dt>
     <dd>/user/{username}</dd>
     <dt>Regex</dt>
-    <dd class="font-monospace">^(?|/user/([^/]+))$</dd>
+    <dd><code>^(?|/user/([^/]+))$</code></dd>
     <dt>Variables</dt>
 <dd>
     <ul class="list-group mb-2 mt-2">
