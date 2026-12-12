@@ -32,7 +32,13 @@
 }
 body > h2.sticky-top {
     padding-inline-end: calc(var(--schwager-search-button-size) + 1rem);
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+body > h2.sticky-top::-webkit-scrollbar {
+    display: none;
 }
 .schwager-search-button {
     display: inline-flex;
