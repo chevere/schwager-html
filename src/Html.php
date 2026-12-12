@@ -480,7 +480,7 @@ final class Html implements Stringable
     private function replaceStyles(): void
     {
         preg_match_all(
-            '#<link rel="stylesheet".*(href=\"(.*)\")>#',
+            '#<link\s+rel="stylesheet"[^>]*?(href="([^"]+)")[^>]*>#',
             $this->html,
             $files
         );
@@ -495,7 +495,7 @@ final class Html implements Stringable
 
     private function replaceScripts(): void
     {
-        preg_match_all("#<script .*(src=\"(.*)\")><\/script>#", $this->html, $files);
+        preg_match_all('#<script\s[^>]*?(src="([^"]+)")[^>]*></script>#', $this->html, $files);
         foreach ($files[0] as $pos => $match) {
             $file = self::TEMPLATE_DIR . $files[2][$pos];
             $contents = file_get_contents($file);

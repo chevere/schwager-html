@@ -1,0 +1,8 @@
+@media print {
+  .sticky-top {
+    position: static !important;
+  }
+  .collapse {
+    display: block !important;
+  }
+}
