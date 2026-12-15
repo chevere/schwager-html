@@ -230,10 +230,10 @@ final class Html implements Stringable
         ];
         $query = $request['query'] ?? '';
         if ($query !== '') {
-            $query = Yaml::dump($query, 20, 2);
+            $query = $this->yaml($query);
         }
         if ($query !== '') {
-            $replace[2] .= $this->description(
+            $replace[2] = $this->description(
                 'Query string',
                 <<<HTML
                 <pre><code class="language-yaml">{$query}</code></pre>
@@ -242,7 +242,7 @@ final class Html implements Stringable
         }
         $body = $request['body'] ?? '';
         if ($body !== '') {
-            $body = Yaml::dump($body, 20, 2);
+            $body = $this->yaml($body);
             $replace[2] .= $this->description(
                 'Body',
                 <<<HTML
@@ -252,7 +252,7 @@ final class Html implements Stringable
         }
         $files = $request['files'] ?? '';
         if ($files !== '') {
-            $files = Yaml::dump($files, 20, 2);
+            $files = $this->yaml($files);
             $replace[2] .= $this->description(
                 'Files',
                 <<<HTML
@@ -297,7 +297,7 @@ final class Html implements Stringable
             foreach ($el as $response) {
                 $body = $response['body'] ?? '';
                 if ($body !== '') {
-                    $body = Yaml::dump($body, 20, 2);
+                    $body = $this->yaml($body);
                 }
                 $headers = $this->headers($response['headers'] ?? []);
                 $replace = [
@@ -306,7 +306,7 @@ final class Html implements Stringable
                     '',
                 ];
                 if ($body !== '') {
-                    $replace[2] .= $this->description(
+                    $replace[2] = $this->description(
                         'Body',
                         <<<HTML
                         <pre><code class="language-yaml">{$body}</code></pre>
@@ -357,7 +357,7 @@ final class Html implements Stringable
                 $value = $scheme[$key] ?? null;
                 $dd = match (true) {
                     is_array($value) && $value !== [] => $this->code(
-                        $this->escape(Yaml::dump($value, 20, 2)),
+                        $this->escape($this->yaml($value)),
                         'language-yaml'
                     ),
                     is_string($value) && in_array($key, $codeFields, true) => $this->code($this->escape($value)),
@@ -419,6 +419,11 @@ final class Html implements Stringable
         }
 
         return $html;
+    }
+
+    private function yaml(mixed $value): string
+    {
+        return Yaml::dump($value, 20, 2);
     }
 
     private function code(string $content, string $class = ''): string
